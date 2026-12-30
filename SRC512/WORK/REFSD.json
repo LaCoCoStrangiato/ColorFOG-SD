@@ -1,0 +1,8 @@
+{
+  "seed": "../VCCTEST/PATHSD/PATHSD.DSK",
+  "imageSha256": "2761705161939389acf551dd3f0991ef198fb13d58f47649d55ba4419fd188e6",
+  "utilities": {
+    "seed": "../VCCTEST/PATHSD/CFUTILS.DSK",
+    "imageSha256": "d8de9d8cd4b2a59e7a3995d36dc0af591d9c59976cf96b9293afff4477381092"
+  }
+}

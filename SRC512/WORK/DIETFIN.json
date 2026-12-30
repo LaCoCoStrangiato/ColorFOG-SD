@@ -1,0 +1,8 @@
+{
+  "seed": "../VCCTEST/DIETBG/DIETBG.DSK",
+  "imageSha256": "0b997c54df41b1cf38c3010b7d742068dcfb08abd453782cb5b40a5bd21c7a94",
+  "utilities": {
+    "seed": "../VCCTEST/DIETBG/CFUTILS.DSK",
+    "imageSha256": "2faeb8d058cffbbdef9484b0f955b2653847123083e1828711c6db8f35753835"
+  }
+}

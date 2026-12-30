@@ -1,0 +1,215 @@
+Color FOG SD -- accepted 512K baseline, INFOSPD -- November 27, 2026
+
+Maintained image CFSD512.DSK, archive SRC512/BASE/INFOSPD.DSK,
+no-change build SRC512/BUILD/CFSD512.DSK and the accepted candidate
+VCCTEST/INFOSPD/INFOSPD.DSK all have SHA-256
+  0f4981a3f513f9c5fb6668df1f457d9641be4730b9c80a21f8b05a89e59ae687
+All 27 installed payloads and directory entries match the candidate.
+Only FOG.BAZ, GROUP.BAZ and INFO.BAZ differ from CLEAN2. The
+executables and assets outside those three BASIC modules are identical.
+The archive retains two free granules (4,608 bytes).
+
+The author tested repeated switching among SDC, Gotek and physical
+floppy on a real CoCo 3 without Error 224. INFO for ordinary files,
+.FOG files and collection aliases passed. Selection restoration,
+collection navigation, HELP and collection execution passed within
+existing application compatibility limits, including the known DRACO
+exception. No new 44-link collection timing or separate PACMAN
+duplicate-alias hardware result was supplied for this promotion.
+
+VCC traced 257 bytes of live stack clearance against a 256-byte guard
+on the warmed HOME-to-physical switch. Both INFOSPD and INFO83 then
+reported Error 224 at FOG line 174 on the subsequent HOME-to-SD
+switch. Hardware did not reproduce it. VCC's incomplete mixed-SDC
+emulation limits that comparison. The different results do not
+establish the cause of the VCC fault. No emulator workaround was added.
+See VCCTEST/INFOSPD/VERIFY.TXT for the original VCC evidence.
+
+Maintained BASIC in SRC512 matches VCCTEST/INFOSPD/SRC. Exact installed
+tokens and resources are under SRC512/BASE/INFOSPD. SRC512/BRANCH.json,
+SRC512/WORK/SEED.json and VCCTEST/INFOSPD/PROMOTION.json record
+the build, installed-file hashes and provenance. The rollback snapshot
+is backups/P51220261127-211046, with instructions in ROLLBACK.json.
+Earlier baselines and experimental images remain preserved.
+
+PREVIOUS 512K BASELINE
+
+Color FOG SD -- accepted 512K baseline, CLEAN2 -- November 27, 2026
+
+Maintained disk CFSD512.DSK, archive SRC512/BASE/CLEAN2.DSK, and a
+no-change SRC512/BUILD/CFSD512.DSK have the same SHA-256.
+  b1e3aa24991b90f490179365c247d51c9fe83cd7be4b01127dd0de0d37376c3e
+Hardware-tested input VCCTEST/MEMCLEAN/CLEAN2.DSK remains intact.
+  4048a5402b3d3d25c83f277f15f577e17b0d6297ea963ce944f4032e39b57e16
+
+Real CoCo 3 acceptance
+- Passed cold startup, GUI, palette, drive mappings, native browsing and
+  file operations apart from the known physical-floppy Delete anomaly,
+  repeated SDC mounting, and physical-drive switching. Error 224 at line
+  174 did not recur during testing.
+- ARCADE.FOG opened in approximately 13-15 seconds. GROUP navigation,
+  originating-drive restoration, and Up-level passed. HELP, INFO, SETUP,
+  THEME and FOGOPS returns passed. Un-Kill and FHEDIT runtime shortcut
+  removal were confirmed. Protected BREWMAST execution passed.
+- Deferred on CLEAN2 hardware were GROUP Copy-cancel and duplicate-name
+  aliases. Copy-cancel passed in earlier hardware testing and CLEAN2 VCC.
+  Duplicate-name aliases passed in VCC. A hardware pair of PACMAN aliases
+  from different images is planned.
+- DRACO and MonkeyKong report Error 17 via the protected BIN launcher and
+  run with manual LOADM/EXEC. Protected execution remains Ctrl+Enter.
+  Physical-floppy Delete and the occasional black text screen during GROUP
+  external execution remain open. Default protected-launch integration is
+  a separate task.
+
+Lineage and disk verification
+- Tokenized line comparisons confirmed TITLE9 -> GRPLOOK -> ROWFAST ->
+  CLEAN1 -> CLEAN2. GROUP retained the filename parser at 220-231. FOG
+  retained the guarded first-paint row-clear skip at 66-67 with the
+  GROUP font-space check. HELP and SETUP retained the title at row 9 and
+  a single graphical separator at Y=87. FOG retained the bottom loading
+  banner, the external HELP cleanup banner, and the INFO window separator.
+  Un-Kill and FHEDIT launch paths are absent. FHEDIT.BAZ remains installed.
+- Removing FOGHELP.BAS was the sole active-file change from hardware-tested
+  CLEAN2. The 27 retained payloads and their types, ASCII flags and FAT
+  chains match. Directory order is preserved, with INFO.BAZ and the
+  existing HELP tombstone shifted one slot to close the removed entry.
+  FOG.HLP is byte-identical. Free space increased from zero to two granules
+  (4,608 bytes). A disposable copy of the prepared disk passed VCC cold
+  startup and a HELP round trip.
+- The workspace CFUTILS.DSK contains UTIL.BAS, FOGDAT.BAS and ERRCODE.BAS.
+  The generator was not found there. The intact candidate and the backup's
+  ACCEPTED directory retain the generator, including its exact tokenized
+  payload. Utilities cleanup remains separate.
+
+Promotion and rollback
+- The previous root CFSD512.DSK differed from the ALOAD3 archive named by
+  the previous manifest. Both are preserved. The rollback snapshot is
+  backups/P51220261127-094913. The full old root comparison is recorded in
+  VCCTEST/PR261127/PROMOTION.json, and PREPARED.json lists the lineage and
+  retained file hashes. Earlier baseline and candidate hashes still match.
+- SRC512/BRANCH.json records the installed modules, resources, and binary
+  provenance. Disk-derived BASIC text is in SRC512. Raw tokens and exact
+  resources are under SRC512/BASE/CLEAN2. Text re-tokenization retained
+  every numbered line in all nine modules, with four modules producing a
+  different line-0 footer. The no-change build uses the original tokens
+  and reproduces the accepted seed byte-for-byte.
+- Run node SRC512/build.cjs for disposable build output. The builder does
+  not deploy or assemble machine-language programs. The 128K line and
+  earlier 512K archives remain separate.
+
+SPDPASS standalone candidate -- historical verification record
+
+Candidate: VCCTEST/SPDPASS/SPDPASS.DSK
+SHA-256: 12b4f8fd797cb2832548b6686dc18807a1460272a5a550b2579c864b409da48e
+This was the checklist for the standalone candidate. INFOSPD is the
+accepted cumulative image. Its hardware results are recorded above.
+
+VCC verification
+- Matched synthetic opens reached input-ready 12.7% faster at 22 entries
+  and 22.6% faster at 72 entries. Directory listings, FOG.SWP, ordinal
+  tables and first-ready framebuffers matched CLEAN2 byte-for-byte.
+- Paging, Up-level, duplicate-name aliases, Copy, BASIC execution, and
+  protected BIN execution passed. The warmed physical-drive-switch
+  stack guard passed with 264 bytes against its 256-byte threshold.
+- GROUP.BAZ decreased from 8,131 to 7,987 tokenized bytes. The other
+  26 installed payloads match accepted CLEAN2 byte-for-byte.
+  Evidence: VCCTEST/SPDPASS/VERIFY.TXT and compare.cjs.
+
+Pending real CoCo 3 checks
+1. Time the 44-link ARCADE.FOG from HOME/SDC against about 22 seconds.
+2. Time the same collection from physical floppy against about 25 seconds.
+3. Verify both PACMAN.BAS aliases are independently selectable.
+4. Execute a known-working BASIC alias and a protected BIN via Ctrl+Enter.
+5. Verify paging, Up-level, and drive switching without Error 224.
+
+ARCADE.FOG stays on the user's test media.
+
+HISTORICAL RECORD
+
+Color FOG SD -- accepted 512K baseline, ALOAD3 -- November 7, 2026
+
+Accepted after real CoCo 3 hardware testing; promotion changes no application
+behavior. Maintained image: project-root CFSD512.DSK. Sources: SRC512.
+Archive: SRC512/BASE/ALOAD3.DSK. Disposable output: SRC512/BUILD/CFSD512.DSK.
+All image hashes: 2c70eb3bb66f3b4f6e895a984ca93b1f295d1afd552f2b7be182fd08c47ac282
+Input actually resides at VCCTEST/AR261105/WORK/LOAD1107/BUILD/ALOAD3.DSK; the requested LOAD1106 path was
+absent. The hash exactly matches the user's approval. Earlier candidates,
+including ALOAD1/2, remain untouched. Rollback snapshot: backups/P51220261107-180923.
+
+This baseline requires 512K CoCo 3/6809 and CoCo SDC/SDC-DOS. Root BASIC/BAZ
+sources, CFSDDEV.DSK and CFSD512B.DSK are preserved, unpromoted development
+material; root BASIC files and CFSDDEV remain the separate 128K line.
+The 512K promotion does not assert 128K compatibility.
+
+Interface and drive conventions
+- Original full-width native directory, beveled file buttons, type colors,
+  24-file selection capacity, and existing mouse/keyboard behavior remain.
+- B$(0)/B$(1) are fixed SDC logical drive buttons. Physical device buttons
+  start at B$(2); VAL(B$(I)) is the assigned logical drive, not its index.
+  HOME protection may reassign a physical label that collides with HOME.
+- FOG captures the current default drive from PEEK(&H95A) before selecting
+  HOME for resource reads. SDC ON selects its fixed button; SDC OFF/physical
+  selection searches assigned buttons. Unassigned drives retain the existing
+  DN=DR fallback, which may highlight a fixed or blank button; no matching
+  assigned physical button exists in that case. No new mapping is invented.
+- Duplicate-drive numeric keys highlight immediately and toggle while
+  selecting. Holding does not commit; release begins a 60-TIMER-tick
+  inactivity interval (about one second at 60 Hz). Existing cancellation
+  and HOME safeguards are retained.
+- Mouse / and keyboard 8 select configured SDC HOME, execute DRIVE ON,
+  repaint through normal drive-button routines, then navigate to SD root.
+  Root uses one existing command-12 call; it resets listing generations.
+- Parent retains existing SD up-level/native eject behavior. FF=0 is bound
+  at the start of line 70, before a disk read can fail, preventing the
+  missing-FF binding fault when Parent is first after an empty-slot error.
+  Group entry still bypasses line 70 and retains FF=1.
+
+Accepted development included in this exact disk
+- Candidate A's banked SD browser, mount/eject transport and HOME protection.
+- Complete-directory alphabetical sorting, directories first; 144-record
+  cache with the existing larger-directory fallback. No sorting redesign.
+- Shift+Right (target ] key) End reaches/highlights the final entry using
+  existing page conventions; existing Home and navigation are unchanged.
+- FOGOPS entry-flow correction and restoring/rebinding FSET after Disk BASIC
+  COPY closes the channel; accepted shared exit diagnostics and LIST-2.
+- SDCGUI's Reading SD directory... message retains its trailing space.
+
+Loader
+- Early text feedback: Initializing Color FOG... before cold helper loading,
+  reprinted after WIDTH40. Early double speed is limited to SDC ON source
+  drives 0/1; physical FDC helper loads retain the original clock path.
+- Existing graphical label at (4,3), palette 10 black during preparation;
+  HSET dots (258,30), (266,30), (274,30), color 10, mark completed font/vector,
+  tall-popup and wide-popup stages. Existing full-row clear precedes welcome.
+- Three-error retries and 6 ms stepping POKEs remain. THEME -> Loader ->
+  SETUP palette/HBUFF/module-state refresh remains intact. No new delay.
+- Removed the duplicate desktop HCLS and direct-next-line jump. Existing
+  BREAK restoration, CPU-speed exits, MMU/stack guards remain intact.
+
+Measurements and evidence
+Loader marker FOGLoader-261107.1: 7,785 tokenized bytes. FOG-261107.1:
+17,930 bytes. Other modules retain their exact installed markers. Relative
+to latest ALOAD2: Loader +141, FOG +23 (Root +33, duplicate clear/jump -10).
+VCC Loader-entry-to-welcome: approximately 12.59 -> 9.84 seconds, not a
+hardware timing claim. Normal HOME0 BASIC gap 325 bytes; duplicate/Root
+stress 290; 3,000-byte string reserve and native arrays unchanged.
+User has now approved the candidate after real-hardware testing.
+Original engineering report: VCCTEST/AR261105/WORK/LOAD1107/ALOAD3.TXT.
+This dated acceptance supersedes historical documentation describing SD
+browsing/mounting as planned and the initial 512K branch as unimplemented.
+
+Integrity/build conventions
+All 28 installed files are preserved byte-exact in the promoted image;
+no settings regeneration, distribution cleanup, or binary rebuild occurred.
+BRANCH.json records every module/resource hash. All nine tokenized BASIC
+modules (including installed MOD and FOGDAT) have disk-derived text plus
+raw originals under BASE/TOK. No build markers were incremented for copying.
+Only resources listed in BRANCH.json belong to this baseline; older RES
+payloads and SDCEXP experiments remain preserved but are not build inputs.
+No-change node SRC512/build.cjs must reproduce the archived image exactly.
+The builder now selects the accepted seed and skips unchanged source hashes,
+avoiding normalization of the existing diagnostic/footer token records.
+Changed-module builds retain the pre-existing tokenizer workflow and need
+separate review of those record ambiguities; this promotion edits no code.
+Build output never deploys. The archive and earlier rollback snapshots must
+not be overwritten. No further features or optimizations are authorized.

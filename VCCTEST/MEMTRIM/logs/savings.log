@@ -1,0 +1,13 @@
+base payload (scratch tokenization) 17775
+  -26 E1 blank-directory init shared (77/78/1016) 
+  -31 E2 menu captions DATA/READ with RESTORE (504-506), all quoted (DATA at line 506) (variant, not combined)
+  -42 E2v captions, unquoted where safe (variant, not combined)
+  -44 E2L captions DATA appended to line 3 (RESTORE-to-DATA scan stays at the program start), quoted only where needed 
+  -11 E3 selected-count text (310): MID$ form 
+   -9 E3v selected-count text: LEFT$ form (variant, not combined)
+  -12 E4 menu quantization: drop final multiplication (505/515/750/760) 
+  -22 E4v as E4 and INT(JOYSTK/5) for FNY(JOYSTK)/15 (identical value) (variant, not combined)
+  -11 E5 shared POKEGL routine (876/1156/1157/1200, M carries the offset) (variant, not combined)
+   -8 E6 shared startup module load (line 7, tail at 1018) (variant, not combined)
+  -21 E7 drop SE; failure is D>3 on return from 83 
+sum of included items -114  combined -114

@@ -1,0 +1,514 @@
+[Public copy. A personal email address has been redacted from
+ this copy; nothing else has been changed. The original
+ document is preserved privately.]
+
+           * * * Color FOG Unravelled * * *
+                 (c)2004 Robert Emery
+        [email address redacted]        
+                     May 21, 2023
+
+
+Latest revisions:
+*updating contact info 5/2023*
+FOG.BAS (FL.HDB) 6/19/04
+FOG.BAZ   (HDB)  6/20/04
+SETUP.BAZ (HDB)  6/19/04
+
+ What is Color FOG? FOG stands for File Operations GUI,
+and I like to consider it my "Disk Basic Ease Of Use" project.
+It was written to provide a quick and easy way to not only
+read disk directories and do basic file-management, but also
+to manipulate the Disk Basic drive lookup table. This makes it 
+simple to access both sides of your floppy drives in Basic.
+
+ Color FOG is a modular program including BASIC, ML and data.
+What makes a module? "Global variables" are stored in memory
+locations &H6FFF0 and lower. Any Basic program that relies
+on these variables to work properly is a module, identified
+with the .BAZ extension. The .BAZ files should only be run
+from the loader (or called by each other) since the loader sets up
+graphics and global variables needed. Each module may also
+get information from any of several data modules on the disk.
+There is an error code table, user configuration data, even
+a context-sensitive Help file (which is still being fleshed out.)
+
+Color FOG requires a Color Computer 3 with DECB1.1 and at least two
+floppy drives, although a hard drive and HDB-DOS is the intended setup.
+As of 2023 I am looking into creating an SDC compatible version, but
+the current release will not install due to not recognizing the ROM.
+
+ The installation disk includes the following files:
+INSTALL.BAS  PAL.BIN  TAPEXFER.BIN  CUSTOM1.BIN
+FOG.HDB  FOG.CCB  SETUP.HDB  SETUP.CCB  FL.HDB  FL.CCB
+HIRES.TAN  HIRES.CMX  COCO3.FNT  DIGITAL.FNT  IBM.FNT
+ITALICS.FNT  NEWWAVE.FNT  STYLE.FNT  POPEYE.PM4  LOTUS.PM4
+
+ * Make BACKUPS of this disk, NOT THE INSTALLED COPY *
+ * Run the installer on each CoCo3 individually.     *
+
+INSTALL.BAS is the installer which determines the version,
+copies some files and generates various data files, including
+a file named INSTALL.LOG, which records the installation's
+progress (originally for troubleshooting.)
+
+ Note for hard-drive users:
+   Color FOG will assume that it is installed to a floppy
+   drive if the drive number is less than 4 (when it accesses
+   certain data files).
+   It is possible to install to a hard drive lower than 4,
+   but I need to document the process.
+
+All of the basic modules and the loader come in two flavors.
+One for HDB/RGB-DOS with a hard drive and one for DECB1.1.
+The DECB version relies on another DOS overlay, CUSTOM1.BIN.
+This is Alan DeKok's Custom CoCo Basic, included with Alan's
+permission. See CUSTOM1.DOC included in the zip file.
+
+Either version requires one to three floppy drives, and a
+mouse or non-centering joystick is a good idea since this is a GUI.
+
+The installer will copy or create the following files:
+FOG.BAS      Loader
+FOG.BAZ      Main Program
+SETUP.BAZ    System configuration tool
+FOG.DAT      HDRAW string data
+ERRCODE.DAT  Error Code lookup table
+FOG.HLP      Help text, potentially context sensitive
+HIRES.BIN    Tandy Hi-Res joystick TSR
+PAL.BIN      Palette lookup table(?)
+TAPEXFER.BIN Roger Schrag's Tape to Disk utility
+COCO3.FNT    DIGITAL.FNT  IBM.FNT   \Fonts for
+ITALICS.FNT  NEWAVE.FNT   STYLE.FNT / HPRINT 
+POPEYE.PM4   LOTUS.PM4    Some PMODE4 graphics I created in the 80s
+CUSTOM1.BIN  (Disk Basic only) Alan DeKok's Custom Color Basic
+INSTALL.LOG  A log of each step, created as completed.
+*FOG.CFG     *Created by SETUP, not the installer.
+
+After installation the loader (FOG.BAS) will run.
+When FOG is first run, it tries to access FOG.CFG for user
+settings. New installations won't have that file yet, and
+will use a generic color palette for Joystick detection.
+This runs once per session.
+ +-------------------------------------------------------------+
+ | To force re-detection or to run FOG from a different drive, |
+ | hold down the CTRL key and launch FOG.BAS from within FOG.  |
+ +-------------------------------------------------------------+
+
+Next the SETUP module will run. SETUP will create a default
+FOG.CFG file and then run normally.
+
+The first option highlighted is monitor selection.
+Various other properties can be modified such as pre-defined
+color schemes and (soon) user-customizable schemes,
+number of floppy drives (one to 3 DS drives) and their icons
+(3.5" or 5.25") and the default mapping of the drive buttons.
+
+ *Each vertical pair of buttons represents two sides of one drive.
+
+ *Mapping the floppy drive buttons CHANGES THE DRIVE LOOKUP TABLE
+  when the main FOG module is running. The table will be altered
+  to match the drive numbering you set in SETUP.
+
+From SETUP, clicking the "Save" button will prompt the user to
+save changes, if any have been made, before returning to FOG.
+
+  -------- Line by Line Commentary --------
+  *These comments are specifically for FOG.BAZ. (HD)
+   Some of the routines are common to SETUP.BAZ
+   and possibly other modules.
+  *this information is subject to change... a lot.
+
+          5 DIM, init some vars, Hi-speed, No Break,
+            Patch HPRINT, go to 910 to finish init.
+         ** Subroutines at beginning execute faster **
+            ^ = RETURN from GOSUB
+          8 erase cursor and file button ^
+         10 save background for popup menu
+         15 HPUT menu box & print pre-def text
+         16 restore HBUFF page 1 (stock $74) ^
+         19 swap to HBUFF page 2 (unused $77) ^ *hide Globals here*
+         20 draw scroll bar if file count >24 ^
+  30-39     select or add a file to selection
+         30 if 'CTRL', ignore killed files or >24
+         31 ignore if already on list
+         32 add one to the list, update filecount, goto36
+         33 no 'CTRL', if there was a list gosub 38
+         35 select one file
+         36 update filename and button position^
+         38 erase list (select one file) ^ (many calls)
+         40 clear lines 4-6 (file info area) goto45
+         42 clear directory area
+         45 unmodify HCLS ^
+         50 check for OS9 (only checks track 0)
+         51 extract HDB disk name - term with chr$(0), ignore if FF
+         52 extract OS9 disk name - term with bit 7 set
+         55 Draw Pie chart from FREE(DRV)
+            X,Y are the end of the 'used' arc
+            from 3:00 position going CCW. Draw in steps*:
+              1. Draw and fill circle (TC)
+              2. Draw slice (PC) from 3:00 edge to Center to X,Y
+              3. Redraw the circle (PC) border (for HPAINT)
+              4. Paint the slice ONLY if needed
+         56   5. Redraw circle 3D border
+                *all because of a lame paint routine...
+                 Custom Color Basic takes 1/3 the work
+                 due to an enhanced HPAINT@ command:
+                 1. Draw 3D circle & fill with TC
+                 2. Draw pie slice (PC)
+                 3. paint slice ONLY if needed (no redraws!)
+         58 print filename and return ^
+  60-65     display directory (with color)
+         60 update pie chart first
+         62 set file color based on extension
+            (make this user-customizable??)
+            (expects 3 chars. - need to fix that)
+         65 clear/print one line of dir (8 times) ^
+  70-79     read directory from disk
+         70 draw pressed button, new pie chart
+         71 read directory sector
+         72 extract filename.ext, attributes, detect killed
+         73 if screen not full, list 3 at a time
+         74 only a full 78 files completes loop
+         76 otherwise, clear non-files from array
+         77 notify 'Trimming', separate .ext from filename
+         78 trim trailing spaces from name
+         79 replace .ext, 'blank disk' if no files **BUG HERE
+         90 scroll up a page, bottom to top
+         95 draw available drive buttons
+100-110     initialize HSCREEN
+        100 Draw buttons, logo, set pointer buttons
+        105 Draw drive icons, buttons, labels
+        110 set drive, read/trim Joy-X
+        115 read/trim Joy-Y
+        120 initialize more variables
+125-139     keyboard & mouse polling
+        125 print filename, draw file button
+        128 save block, draw new cursor
+        130 look for key or button
+        131 wait for the button to be released
+        132 read joystick \
+        134 crop X         > replace with ML
+        136 crop Y        /
+        138 if Joystick moved, erase & redraw cursor
+            loop back to 128 (130 if no movement)
+140-180     keyboard x-y movement
+        140 left
+        145 right
+        150 down
+        155 up
+        160 Shift+Up (go to top of page)
+        165 Shift+Down (to bottom of page)
+        170 Shift+Left (go to first file)
+            Shift+Right (go to last file)
+190-193     keyboard drive select
+200-299     mouse L-click
+        200 is it File area, Help,Setup,Exit
+        210 is it a drive button? if no, return
+        220 check for Cass or CTRL
+        225 redraw buttons, switch drive goto120
+230-289     *** remap a drive button ***
+            (works well in FOG, needs work in Setup)
+        230 draw menu, unused floppy buttons=HD buttons
+        235 choose floppy drive
+        240 save current button map, if new map already
+            exists, give other button old value
+        250 give this button new value
+        260 choose hard drive, define button label
+        265 show label
+        268 change the drive, redraw buttons, return ^
+        290 check if scroll bar clicked. Loop back to 130
+        295 Calculate/select clicked file. Loop back to 125
+300-399     Help... maybe someday.
+        300
+400-419     Cassette tool (R.Schrag)
+            (may eventually be stand alone module)
+500-599     mouse R-click/F2 menu; GOSUB550
+            (currently ignores position)
+        510 update menu item
+        515 move up?
+        520 move down?
+        530 Enter or Click
+        535 erase the menu, save new bg
+        550 context sensitivity; killed, invalid
+        552 if we're in a FOG
+        555 OS9, various extensions. RETURN
+        560 Copy files...
+        565 ...to floppy
+        575 ...to HD (dest must be >= DL($14E)*)
+            *you can't copy from floppy to HD<4
+        620 Print 'needs to go away
+        625 Rename
+        640 Kill
+        650 Un-Kill
+        660 Execute/View: .FOG/.BIN
+        665 .BAS
+        668 OS9
+        669 .MAX (=PM4)
+        670 .PM4/.PM3
+        671 Space or button exits        <---.
+        672 most other keys toggle color set /
+        675 .FOG (if not, stop looking. Can add more at 700)
+        680 open it, Get # of records, > zero?
+        685 get filename, drive# fields
+        686 trim trailing spaces
+        690 erase menu box, move the file button home
+750-790     Horizontal Menu subroutine
+            (uses LEN(M$(1)) to determine spacing)
+            M=item count M$(M)=choices S=default MK$=hotkeys
+            result in S (0 if cancelled by brk or R.Clk)
+        750 display menu choices, get current Joy reading
+        755 hilite selection
+        760 read key & joy, check for Up
+        762 check Hotkeys (MK$)
+        765 check Down
+        770 Click, Enter or Spacebar?
+        775 BREAK or R.Click? (Cancel)
+            if not, loop back to 760
+        790 erase the menu, if S=1, refresh DIR ^
+        800 disk graph clicked - floppy stats
+            need to add GAT map, ???
+        820 make a FOG file: Get filename
+        825 Open file, if not empty gosub 850
+        830 print the filename
+        835 define fields, start loop
+        840 field the data and put it on disk
+        845 close file, return to browse FOG file ^
+        850 ask  Add, Replace, Cancel
+        855 if Replace, KILL the old one
+        860 if Add, check for available space ^
+        880 text input: filename or drive #
+            set M=max chars (8 or 12, 3 for drive#)
+        882 reset timer, print T$ (initial value)
+        885 inc timer, get key, is it ESC, CLR, ENTER?
+        888 BKSP? (clears T$ for some reason)
+        890 add number to end of T$
+        895 add alpha to T$ if M>3 and filter out symols
+        898 ENTER pressed, blank T$ cancels ^
+900-955     initialization
+        900 Run a Basic program
+        910 variables, F=module, if F=0 restart
+        912 DIM vars, get drive last used
+        914 get Joy (L,R,HR), if J=0 restart
+        920 initialize   *** Can I detect 35/40 tracks and
+                             calibrate PIE chart per disk?
+        925 get FOG drive, run correct module
+        930 read FOG.DAT ... see error-trap line 1010
+        933 finish reading data, turn off drive
+        935 file attribute tags, allocate HBUFFs:
+            1=cursor bg 5=eraser(317x24) 6=menu bg
+        940 modify HPRINT to fill text bg color
+            without this, FOG would be s-l-o-w-e-r
+            (FOG+ uses CCB HPRINT@ function)
+        980 clear screen, setup joystick read routine
+        981 lo-res joystick \_ goto 100 (start gui)
+        982 hi-res joystick / (HiRes only with CCB/FOG+)
+990-999     EXIT routine
+        990 set up a Yes/No/Cancel menu
+        995 ask before Exit
+        998 restore BREAK, HPRINT, slow-poke, white on blue
+         ** if FOG closes abnormally (reset, crash...??)
+             issue GOSUB998 to restore some important things.
+        999 non-gui END, does GOSUB998
+1000-        Error trapping
+        1000 If errlin=1000 ERRCODE.DAT not found
+             get text from ERRCODE.DAT
+        1002 list error on text screen
+             (could log error messages to a file)
+        1005 File not found, if L=930 run FOGDAT.BAZ
+        1009 if text screen, end
+        1010 I/O error (no disk)
+             (...fill in...)
+        1085 goto1095
+        1090 ERRCODE.DAT not found, if ERNO<17, END
+        1095 report error and continue (HSCREEN)
+        1100 untrapped error... Restart/Quit
+_________________________________________________
+
+--------- Color FOG Variables --------
+ FOG.CFG: configuration file contents
+ ------------------------------------
+ variable      description        ( )default value
+MT       - Monitor type           (1)=RGB 2=CMP 3=MONO
+P        - scheme selection       (6)=Navy blue color scheme
+R(P,6)   - TC Text Color          (9)=blu \
+R(P,7)   - SC Seltext foregnd     (4)=yel |
+R(P,8)   - MC Menu backgnd        (9)=wht  > palette #s
+R(P,9)   - PC Pie chart (free)    (4)=yel |
+R(P,10)  - BC Seltext backgnd     (6)=blu /
+P(M,0-15)- 16 Palette settings, based on Monitor type
+ND       - number of FD drives    (2)
+DD(0-2)  - drive icon       (3,5 or 4(none))
+C$       - command keys [F1][F2][<][>][v][^][95][21]"[]"[Enter]
+                        " 0123456789CSQX"[Brk]
+B$(0-9)  - drive button labels. BASIC drive l/u table is patched
+                                to match the FD button labels.
+P0$      - 'no' sound
+P1$      - 'yes' sound
+
+
+ FOG.DAT: HDRAW data file contents
+ ------------------------------------
+D$(0)    - Mouse pointer
+D$(1)*   - * (UNUSED)
+D$(2)*   - * (make a USB/Gotek icon)
+D$(3)    - 3-1/2" drive icon
+D$(4)    - hollow drive icon (setup only)
+D$(5)    - 5-1/4" drive icon
+D$(6)    - 3D border for Control buttons (top-right)
+D$(7)*   -  Setup button
+D$(8)    -  Help button
+D$(9)    -  Exit button
+D$(10)   -  Cassette button
+D$(11)   - Scroll bar and arrows
+D$(12)   - half-circle
+D$(13)   - Hard Drive icon
+D$(14)   - 1x2 drive button grid segment (NEEDS WORK)
+D$(15)   - Color \ before draw, must set
+D$(16)   - FOG   /   T=background color
+
+    some other variables
+    --------------------
+CL$*     - clear string (38 spaces) ***replace w/HCLS mod
+FA(72,0)- file color (defined in line 62)
+FA(72,1)- file type attribute
+FA(72,2)- ascii/binary attribute
+T$(0-5) - file attribute labels, see FOG.BAZ line 935
+F$(72)  - filenames (40 track could possibly have 78 files)
+S(24)   - multi-file list (FIFO stack)
+FS      - number of files selected (0-24)
+F       - current file selected
+K$      - keyboard input
+K       - asc of K$
+M       - menu, number of choices
+M$(M)   - menu choices (labels, start at 1)
+MK$     - menu hotkeys (one char per choice)
+S       - selection (pre and post, 0=cancel)
+MT      - monitor type 1=RGB, 2=CMP, 3=Mono
+FC      - file count of current disk
+DF      - free space of current disk
+DRV     - current drive
+BX,BY   - button location (lower panel)
+CX,CY   - cursor location      \  Have ML joystick
+CH,CV   - 40x24 equiv of CX,CY /  routine calc these
+CL,CR   - click L&R toggles
+DX,DY   - drive button location
+JX,JY   - joystick location
+TX,TY   - temp location of click or menu
+X, Y    - temp hdraw location
+N,D     - temporary variables
+L,T,T$  - more temps
+DL      - lowest hard drive #  \ 
+DH      - highest hard drive # /  DH=0 tells FOG no HD.
+GL      - Global variable Location: &H6FFF0 (HD) &H77 (CCB)
+
+     Global Variables
+     ----------------
+
+ Used to store variables passed between BASIC sessions:
+
+J=Joystick type. 1=Left, 2=Right, 3=Hi-Res, 0=invalid, restart
+F=Flag for current module. 1=FOG, 2=Setup, 3=CASS(Not yet)
+H=HD/FD Flag. run from HD(1) or FD(0), if DH>0 & DRV<4 & DRV>=DL
+D=Drive FOG was started from... FOG expects to remain there.
+
+---------------------------------------------------------------------
+ var| bits |   to read    T=LPEEK(GL)   to write
+----+------+------------------+--------------------------------------
+  F |  1-4 | F=(T AND 63)     | LPOKEGL,(T AND 192)+F <-FOG module
+  H |  5*  | H=(T AND 32)     |    (for now, DRIVEOFF**) - unused
+  J |  6,7 | J=(T AND 192)/64 | LPOKEGL,(T AND )+J*64 <-joystick
+ DRv|      | D=LPEEK(GL-1)    | LPOKE(GL-1),DRV <-the drive FOG is on
+---------------------------------------------------------------------
+**at startup, FOG assumes floppy for drives 0-3.
+ If installing to a hard drive (recommended),
+ you must use drive 4 or higher.
+_________________________________________________
+
+-------- the Palette --------
+Constant colors (SETUP line 492):
+  The first ten palette slots are constant colors
+  pre-defined in SETUP for RGB, Comp or Mono
+   0 Black  1 D.Gray 2 Red    3 Orange 4 Yellow
+   5 Green  6 Blue   7 Purple 8 Gray   9 White
+
+  (Palette slots 10-12 are for temporary use and
+   may be altered frivolously by FOG.)
+
+Color Schemes (SETUP line 495):
+  Eight predefined 'desktop' color schemes defined
+  in the following table.
+  Eight bytes of this table are saved in FOG.CFG
+
+  Three bytes are values for palette slots 13-15
+  based on monitor type. This is the "3-D" set.
+  The next five bytes are palette selections
+  placed in variables.
+
+          13      14      15       13  14  15
+    RGB-hilite,backgnd,lowlite,CMP-hi,back,lo
+
+         |--RGB--| |--CMP--| |--variables--|
+DATA:    RH,BG,RL  CH,BG,CL  TC,MC,SC,PC,BC
+Gray     63,56, 7  63,32,16   0, 9, 0, 1, 9
+Ruby     61,36, 4  39, 7, 4   0,13, 7, 2, 9
+Lime     26,16, 2  49,17, 2   9, 4, 5, 6, 9
+Brass    54,49, 4  51,19, 3  15,13, 0, 4,13
+Plum     57,43,12  57,25, 9   6,13,14,13, 9
+Navy     31,11, 8  44,12,13   9, 9, 6, 5, 9
+Blue Sky 59,25,10  60,29,12   6,13, 6, 5, 9
+Victory  62,53,33  48,52,38   0, 9,15, 9, 9
+
+  The five palette variables:
+    TC - text color, pie-chart used portion
+    MC - menu text & border
+    SC - menu selected text outline (BG)
+    PC - pie chart: free, unused portion
+    BC - menu background, usually white
+
+  **There are some rules (as yet unwritten) for
+  these five variables. Basically, use values
+  that make it easier for you to read the screen.
+  When user palettes are implemented, I'll add
+  some sort of checks to avoid settings that
+  would result in unreadable displays, like MC=BC.
+_________________________________________________
+
+Pokes & Patches used:
+GOSUB998 removes the BREAK disable and HPRINT background patch.
+  Use it whenever FOG exits abnormally (crashes).
+
+POKE&HADEB,57 - Disables BREAK, speeds up BASIC!
+
+POKE55232,0:POKE55318,20 - 6ms head step-rate (CCB)
+
+POKE55138,3 - Error retries =3 (CCB)
+
+POKE&HF670,&H12:POKE&HF671,&H12 - HSCREEN0/WIDTHxx no cls
+
+POKE&HE6C6,33 - HSCREEN no HCLS 
+
+POKE&HFF40,0 - turns off drive motor (closes files)
+
+
+POKE&HF00D,&H94:POKE&HF00E,&HB3 - patch HPRINT to fill background
+                   (do this one time at init, HD version only)
+EXEC&HE738:POKE&HB3,PEEK(&HB5) - sets BG for HPRINT*
+                             (before every HPRINT if BG change)
+
+       *replaced with following ML subroutine:
+                 ORG     $??     <--using $01DA (CASBUF)
+BD E7 38  START  JSR     $E738   do the EXEC&HE738
+B6 00 B5         LDA     $00B5   A=PEEK(&HB5) Get the BG color
+B7 00 B3         STA     $00B3   POKE &HB3,A  Set HPRINT BG
+BD B2 6A         JSR     $B26A   perform the task we interupted
+39               RTS             resume HPRINT
+
+POKE&HEF4A,&H01:POKE&HEF4B,&HDA  (reset to $B2, $6A)
+  redirects HPRINT to the following ML (FOG line 940)
+FORL=&H1DA TO &H1DA+12:READD$:D=VAL("&H"+D$):POKEL,D:NEXT:
+DATA BD,E7,38,B6,00,B5,B7,00,B3,BD,6A,39,39
+
+This patches the HPRINT command to automatically use the
+BG color to fill in behind the text. To remove this patch:
+POKE&HEF4A,&HB2:POKE&HEF4B,&H6A
+    

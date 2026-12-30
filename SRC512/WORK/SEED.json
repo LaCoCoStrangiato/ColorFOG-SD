@@ -1,0 +1,463 @@
+{
+  "status": "Unpromoted reconciliation working inputs",
+  "acceptedBaseline": "BASE/INFOSPD.DSK",
+  "acceptedImageSha256": "0f4981a3f513f9c5fb6668df1f457d9641be4730b9c80a21f8b05a89e59ae687",
+  "seed": "../VCCTEST/GATEFIX/GATEFIXC.DSK",
+  "imageSha256": "f82ecd9d1e7d4c3bc5faacc207948e832e97eb6706ba58a7e4578506b294da12",
+  "files": [
+    {
+      "name": "FOG.BAS",
+      "slot": 0,
+      "type": 0,
+      "ascii": 0,
+      "bytes": 7967,
+      "granules": 4,
+      "chain": [
+        35,
+        34,
+        33,
+        32
+      ],
+      "sha256": "19b587bb7d0b6137a002a0b43db423b028155ee1c139b99224860157dd07ddb2"
+    },
+    {
+      "name": "FOG.BAZ",
+      "slot": 1,
+      "type": 0,
+      "ascii": 0,
+      "bytes": 18217,
+      "granules": 8,
+      "chain": [
+        30,
+        31,
+        28,
+        29,
+        27,
+        14,
+        15,
+        12
+      ],
+      "sha256": "3bee21c6eb64c22b7c1e6427b956c403206e60c41485300c5098b4938e1520bb"
+    },
+    {
+      "name": "SETUP.BAZ",
+      "slot": 2,
+      "type": 0,
+      "ascii": 0,
+      "bytes": 18242,
+      "granules": 8,
+      "chain": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "sha256": "dc893001af5ba66a9c49296df39f710c7898420291f717d6693b1f9aa889fb33"
+    },
+    {
+      "name": "THEME.BAZ",
+      "slot": 3,
+      "type": 0,
+      "ascii": 0,
+      "bytes": 8091,
+      "granules": 4,
+      "chain": [
+        22,
+        23,
+        20,
+        21
+      ],
+      "sha256": "ed242278002f3a7f1f37f0e595182c7a6e0e1db3774562c30f81d9c4da5857f5"
+    },
+    {
+      "name": "GROUP.BAZ",
+      "slot": 4,
+      "type": 0,
+      "ascii": 0,
+      "bytes": 7990,
+      "granules": 4,
+      "chain": [
+        44,
+        24,
+        18,
+        16
+      ],
+      "sha256": "16899464d64d1449b04e525d5bb4a6281729bcd09972153ba55764faecc88f78"
+    },
+    {
+      "name": "FOGOPS.BAZ",
+      "slot": 5,
+      "type": 0,
+      "ascii": 0,
+      "bytes": 5788,
+      "granules": 3,
+      "chain": [
+        45,
+        46,
+        19
+      ],
+      "sha256": "a5d16497987a0f36577def081020dae82c30790e5dbe40ce1341865a4eba5b39"
+    },
+    {
+      "name": "SDCX.BIN",
+      "slot": 7,
+      "type": 2,
+      "ascii": 0,
+      "bytes": 6340,
+      "granules": 3,
+      "chain": [
+        54,
+        55,
+        56
+      ],
+      "sha256": "d66fd2047e889b9de8533404995563545af185c251f405da62f1ba98842e76e3"
+    },
+    {
+      "name": "FOG.DAT",
+      "slot": 8,
+      "type": 1,
+      "ascii": 255,
+      "bytes": 2051,
+      "granules": 1,
+      "chain": [
+        17
+      ],
+      "sha256": "fddeaf92ccc584b61205e5b46247a0906a2b5851c6c76b964f3fbbef7ee7b558"
+    },
+    {
+      "name": "FOG.CFG",
+      "slot": 9,
+      "type": 0,
+      "ascii": 255,
+      "bytes": 704,
+      "granules": 1,
+      "chain": [
+        51
+      ],
+      "sha256": "ac7a249920ca89dde1c64be312b1ec097bd76361cce8ec1115dd09e531215bd2"
+    },
+    {
+      "name": "FOG.HLP",
+      "slot": 10,
+      "type": 1,
+      "ascii": 255,
+      "bytes": 6882,
+      "granules": 3,
+      "chain": [
+        65,
+        66,
+        67
+      ],
+      "sha256": "9c8b0b234ffbbc41ee00a0d44cc29213f3da578867599e81d76037f432cac5c2"
+    },
+    {
+      "name": "FOG.USR",
+      "slot": 11,
+      "type": 1,
+      "ascii": 255,
+      "bytes": 208,
+      "granules": 1,
+      "chain": [
+        52
+      ],
+      "sha256": "cd8180e7dc6154462e30131d79f28ad6a0ebf4f4d37ece3ed2f4bf67539392f9"
+    },
+    {
+      "name": "ERRCODE.DAT",
+      "slot": 12,
+      "type": 1,
+      "ascii": 255,
+      "bytes": 1122,
+      "granules": 1,
+      "chain": [
+        53
+      ],
+      "sha256": "b72a7927d9f5eabf87c419dc6ec0ad3c03c7b8dc9d7ad1b286dc102ca2fb439f"
+    },
+    {
+      "name": "PAL.BIN",
+      "slot": 13,
+      "type": 2,
+      "ascii": 0,
+      "bytes": 78,
+      "granules": 1,
+      "chain": [
+        13
+      ],
+      "sha256": "f53a6d4618afa294af13093510fa587be31bf86b05e38179fa19e0076abd9390"
+    },
+    {
+      "name": "LAUNCH.BIN",
+      "slot": 14,
+      "type": 2,
+      "ascii": 0,
+      "bytes": 603,
+      "granules": 1,
+      "chain": [
+        0
+      ],
+      "sha256": "26e78aaf736a82a75c62622ba5a026744e63c2fde0b75589023b53f3a555ce3d"
+    },
+    {
+      "name": "SDCGUI.BIN",
+      "slot": 15,
+      "type": 2,
+      "ascii": 0,
+      "bytes": 5647,
+      "granules": 3,
+      "chain": [
+        10,
+        11,
+        8
+      ],
+      "sha256": "5bbe9972603dfc5a1c498bdf5e061125fae1e0fb27425f43338f3ec47ae41823"
+    },
+    {
+      "name": "HELP.BAZ",
+      "slot": 16,
+      "type": 0,
+      "ascii": 0,
+      "bytes": 1721,
+      "granules": 1,
+      "chain": [
+        47
+      ],
+      "sha256": "7114b0f8c12ee5c3d000a4a9ee999b514a11a6fd5f64da65f053c7cd253f6365"
+    },
+    {
+      "name": "FOG.SWP",
+      "slot": 17,
+      "type": 1,
+      "ascii": 255,
+      "bytes": 1152,
+      "granules": 1,
+      "chain": [
+        9
+      ],
+      "sha256": "64f84984e41f80fafec5b81607a3f39d753f13dbc7b98f4cb4d58ededcba380e"
+    },
+    {
+      "name": "FDRV.SWP",
+      "slot": 18,
+      "type": 1,
+      "ascii": 255,
+      "bytes": 16,
+      "granules": 1,
+      "chain": [
+        58
+      ],
+      "sha256": "d1cf984169418542c474606c39e898cc5ab1752221d1aab14bf56b4505257269"
+    },
+    {
+      "name": "FSET.SWP",
+      "slot": 19,
+      "type": 1,
+      "ascii": 255,
+      "bytes": 320,
+      "granules": 1,
+      "chain": [
+        59
+      ],
+      "sha256": "0068b6582069ef0452c421bd91e76faaac4151d80979152f13e98f6b457395cb"
+    },
+    {
+      "name": "COCO3.FNT",
+      "slot": 20,
+      "type": 2,
+      "ascii": 0,
+      "bytes": 778,
+      "granules": 1,
+      "chain": [
+        6
+      ],
+      "sha256": "dc503de7074afaffa6d8ed238871349ea9e344b30fc9f1a387c0bc4bfdc66c68"
+    },
+    {
+      "name": "IBM.FNT",
+      "slot": 21,
+      "type": 2,
+      "ascii": 0,
+      "bytes": 778,
+      "granules": 1,
+      "chain": [
+        7
+      ],
+      "sha256": "56b3050923a28098acb10a63e8bcc609e4832600cfe2a5dd7c7dcfe69fd7f4ec"
+    },
+    {
+      "name": "STYLE.FNT",
+      "slot": 22,
+      "type": 2,
+      "ascii": 0,
+      "bytes": 778,
+      "granules": 1,
+      "chain": [
+        60
+      ],
+      "sha256": "647d0e75ad818eea314655992dffe330a7db78cb33c80dda7f63ba3d8645b13f"
+    },
+    {
+      "name": "HIR.FNT",
+      "slot": 23,
+      "type": 2,
+      "ascii": 0,
+      "bytes": 1034,
+      "granules": 1,
+      "chain": [
+        61
+      ],
+      "sha256": "fc0c5a2af28592ca70589971d4b4114b623d8aa9bbcf5d62b0c62d6f220c4ec0"
+    },
+    {
+      "name": "KAT.FNT",
+      "slot": 24,
+      "type": 2,
+      "ascii": 0,
+      "bytes": 1034,
+      "granules": 1,
+      "chain": [
+        4
+      ],
+      "sha256": "c1888c8c2d2b99c43b79dfce30cab090be78c9284df2e8fea589df8cfeca1470"
+    },
+    {
+      "name": "LOTUS.PM4",
+      "slot": 25,
+      "type": 2,
+      "ascii": 0,
+      "bytes": 4618,
+      "granules": 3,
+      "chain": [
+        5,
+        2,
+        3
+      ],
+      "sha256": "4f017b330faa4057ea1ab4007de2203a8bf8132ee8320a2b8727741702ee7911"
+    },
+    {
+      "name": "INFO.BAZ",
+      "slot": 26,
+      "type": 0,
+      "ascii": 0,
+      "bytes": 3787,
+      "granules": 2,
+      "chain": [
+        26,
+        25
+      ],
+      "sha256": "ae5ab9aef4c1dce9801b583b810e0046454e9b565fdd2628d1e5389f07cbb478"
+    }
+  ],
+  "omittedFiles": [
+    "FOGHELP.BAS",
+    "TAPEXFER.BIN",
+    "MOD.BAZ",
+    "POPEYE.PM4",
+    "FHEDIT.BAZ"
+  ],
+  "utilities": {
+    "seed": "../VCCTEST/HLP261130/CFUTILS.DSK",
+    "imageSha256": "0686e2af2df4a175e43e645bb49e651232618ad62962c19c1834abf1dfb7e7f6",
+    "files": [
+      {
+        "name": "UTIL.BAS",
+        "slot": 0,
+        "type": 0,
+        "ascii": 0,
+        "bytes": 10698,
+        "granules": 5,
+        "chain": [
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "sha256": "c7de3e66c896dff0a399d7f56c723cec99380526bb7b90a4a7b1577fd06faf5b"
+      },
+      {
+        "name": "FOGDAT.BAS",
+        "slot": 1,
+        "type": 0,
+        "ascii": 0,
+        "bytes": 198,
+        "granules": 1,
+        "chain": [
+          40
+        ],
+        "sha256": "f0b343a48f58cd4bb33f19d3994e8559e2506968983591f6e9eb47e666c43eeb"
+      },
+      {
+        "name": "ERRCODE.BAS",
+        "slot": 2,
+        "type": 0,
+        "ascii": 0,
+        "bytes": 200,
+        "granules": 1,
+        "chain": [
+          41
+        ],
+        "sha256": "1440a5ceb527acd44270b6a63a8124e1661945a0401c09630efd1e6d0dd8361b"
+      },
+      {
+        "name": "FOGHELP.BAS",
+        "slot": 3,
+        "type": 0,
+        "ascii": 0,
+        "bytes": 4965,
+        "granules": 3,
+        "chain": [
+          42,
+          43,
+          44
+        ],
+        "sha256": "845b48a592d0faef0bbcaa9f5c7eb975eccad4882d8f128fefcc2b172a786883"
+      },
+      {
+        "name": "FHEDIT.BAZ",
+        "slot": 4,
+        "type": 0,
+        "ascii": 0,
+        "bytes": 12149,
+        "granules": 6,
+        "chain": [
+          34,
+          30,
+          31,
+          28,
+          29,
+          26
+        ],
+        "sha256": "5b50b2bae8e098c1b111022c78509f5732d492833dc43ca222d5bf1b9ecded0c"
+      }
+    ],
+    "modules": {
+      "FHEDIT.BAZ": "FHEDIT.BAZ",
+      "FOGHELP.BAS": "../FOGHELP.BAS"
+    }
+  },
+  "homeResources": {
+    "FOG.HLP": {
+      "path": "WORK/FOG.HLP",
+      "sha256": "9c8b0b234ffbbc41ee00a0d44cc29213f3da578867599e81d76037f432cac5c2"
+    },
+    "FOG.CFG": {
+      "path": "BASE/INFOSPD/RES/FOG.CFG",
+      "sha256": "b4f6d23413fb03f34c67218b7a826f77f3d3aa685a17938eb3edee6d415d3ed6"
+    },
+    "FSET.SWP": {
+      "path": "BASE/INFOSPD/RES/FSET.SWP",
+      "sha256": "946b23d611330094f542b4b0cf17e240ca3578425c0f4a27ad1c04515ec31e67"
+    }
+  },
+  "kernelSources": {
+    "../VCCTEST/GA261124/ML/SRC/BANK.ASM": "88d624c899b2ab293174e4e6957f47635d4e5a42084896733bd16275c5a5bde7",
+    "../VCCTEST/GA261124/ML/SRC/HOST16.ASM": "dd7853e5df8ed59f450b8f487df98f3ce83710464b03fb74fedd7f18be52b574",
+    "ML/SRC/GATE16.ASM": "8e4f65e42fab2fb9cb67312af4208cbc9717abed16a1ab8e00dca3eee075418d"
+  },
+  "kernelSha256": "d66fd2047e889b9de8533404995563545af185c251f405da62f1ba98842e76e3"
+}

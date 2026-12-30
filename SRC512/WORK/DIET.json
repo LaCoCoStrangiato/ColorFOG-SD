@@ -1,0 +1,16 @@
+{
+  "seed": "../VCCTEST/RECON/RECON.DSK",
+  "imageSha256": "ac046e081a5c6e81e6a81d417ff9341f7666769396b7492b3be2bfe261b5bb92",
+  "utilities": {
+    "seed": "../VCCTEST/RECON/CFUTILS.DSK",
+    "imageSha256": "4c13dd074bccfed84a3f83ee39083d8ae7fbd84d510aab32af7251393d37630a",
+    "modules": {
+      "FHEDIT.BAZ": "FHEDIT.BAZ",
+      "FOGHELP.BAS": "../FOGHELP.BAS",
+      "UTIL.BAS": "UTIL.BAS"
+    }
+  },
+  "homeRenames": {
+    "STYLE.FNT": "FOG.FNT"
+  }
+}

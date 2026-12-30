@@ -1,0 +1,8 @@
+{
+  "seed": "../VCCTEST/DIRECT/DIRECT.DSK",
+  "imageSha256": "29684b51550351a12cba39ce34359dd139ace443a782f4b82b86fc0c26c48c17",
+  "utilities": {
+    "seed": "../VCCTEST/DIRECT/CFUTILS.DSK",
+    "imageSha256": "d8de9d8cd4b2a59e7a3995d36dc0af591d9c59976cf96b9293afff4477381092"
+  }
+}

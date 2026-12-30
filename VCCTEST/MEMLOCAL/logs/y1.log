@@ -1,0 +1,33 @@
+show=start HD=1 DR=1 DN=1 Def=1 Lit=1 Labels=[ 0][ 1][ 2][][ 3][] Files=FOG.BAS|FOG.BAZ|SETUP.BAZ line=130
+step=drive0 PASS HD=1 DR=0 DN=0 Def=0 Lit=0 Files=UTIL.BAS|FOGDAT.BAS|ERRCODE.BAS
+ym start: BX=6 BY=62 F=1 OF=0 FS=0 DR=0 FC=6 CX=151 CY=183 line=135 bevel=212 ptr=4 S=-1 T=[]
+ym ctrl-first: BX=6 BY=62 F=1 OF=0 FS=1 DR=0 FC=6 CX=21 CY=69 line=132 bevel=212 ptr=4 S=-1 T=[1 file selected]
+ym map ctrl-first: OF=0 [Y.....]
+ym CHECK item1 Ctrl+click marks first file (FS=1, no menu) PASS
+ym first-cell base=0,0,0,0,0,0,162,0,0,0,0,0,0,106,1299,97 now=0,0,0,0,162,0,0,0,0,0,0,0,0,106,1299,97
+ym CHECK item1 first name now yellow (count equals its old colour-6 count, no colour 6 left) PASS
+ym CHECK item1 no other name changed PASS
+ym CHECK item10 outside regions unchanged PASS
+ym CHECK item10 bevel and pointer unchanged PASS
+ym ctrl-second: BX=110 BY=62 F=2 OF=0 FS=2 DR=0 FC=6 CX=126 CY=69 line=132 bevel=212 ptr=5 S=-1 T=[2 files selected]
+ym ctrl-r2c2: BX=110 BY=78 F=5 OF=0 FS=3 DR=0 FC=6 CX=126 CY=81 line=133 bevel=212 ptr=5 S=-1 T=[3 files selected]
+ym ctrl-third: BX=214 BY=62 F=3 OF=0 FS=4 DR=0 FC=6 CX=226 CY=69 line=138 bevel=212 ptr=5 S=-1 T=[4 files selected]
+ym map four-marked: OF=0 [YYY.Y.]
+ym CHECK item2 four marked PASS
+ym CHECK item2 marked names are exactly cells 1,2,3,5 (BAS x3 and the default-colour FHEDIT.BAZ) PASS
+ym CHECK item2 default-colour (15) file turned yellow and lost its colour 15 text PASS
+ym outdiff marked top count=0  | strip count=0 
+ym outside o0=5C0E228381AB43E0/D331B90AAD2D1BD6 now=5C0E228381AB43E0/D331B90AAD2D1BD6
+ym CHECK item10 outside regions unchanged with marks PASS
+ym CHECK item10 bevel pixel count unchanged PASS
+ym menu: BX=214 BY=62 F=3 OF=0 FS=4 DR=0 FC=6 CX=151 CY=183 line=520 bevel=0 ptr=1 S=1 T=[4 files selected]
+ym on-clear: BX=214 BY=62 F=3 OF=0 FS=4 DR=0 FC=6 CX=151 CY=183 line=530 bevel=0 ptr=1 S=9 T=[4 files selected]
+ym after-clear: BX=214 BY=62 F=3 OF=0 FS=0 DR=0 FC=6 CX=151 CY=183 line=130 bevel=212 ptr=4 S=0 T=[]
+ym map after-clear: OF=0 [......]
+ym CHECK item5 menu Clear: FS=0 and no yellow left PASS
+ym CHECK item5 original file colours restored in every cell PASS
+ym CHECK item5 default-colour file text restored exactly PASS
+ym outdiff cleared top count=0  | strip count=0 
+ym CHECK item10 outside regions unchanged after clear PASS
+ym CHECK item10 bevel pixels same PASS
+SUMMARY failures=0

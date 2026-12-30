@@ -1,0 +1,19 @@
+ym memory pre-exit F=1 OF=0 FS=0 DR=1 resident=17653
+ym memory row 00 up GUI                          Reading
+ym memory row 01 FOG.CFG...                      Writing
+ym memory row 02 FDRV.SWP:1                      Loading
+ym memory row 03 FOG.FNT                         Loading
+ym memory row 04 FOG.BAZ                         FOG.CFG
+ym memory row 05                                 FOG.DAT
+ym memory row 07                                  55453
+ym memory row 08                1                 55454
+ym memory row 09                2                 55455
+ym memory row 10                1                 55456
+ym memory row 11                2                Current
+ym memory row 12 drive is  1
+ym memory row 13                                 2 '* FOG
+ym memory row 14 -261215.3                       OK
+ym memory row 15                                 ?MEM
+ym memory row 16                                  885
+ym memory row 17                                 OK
+ASSERT-FAIL Expected YELMARK marker, ?MEM result and BASIC prompt

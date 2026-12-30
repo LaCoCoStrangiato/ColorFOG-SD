@@ -1,0 +1,33 @@
+diff --git a/SRC512/ML/SRC/GUIFLOW.ASM b/SRC512/ML/SRC/GUIFLOW.ASM
+index b14fa96..281c9f2 100644
+--- a/SRC512/ML/SRC/GUIFLOW.ASM
++++ b/SRC512/ML/SRC/GUIFLOW.ASM
+@@ -340,9 +340,16 @@ BrowseOnly ldb >SAVEDCMD
+         lda #$fe
+         sta >ERR
+         jmp HeaderDirty
++* Audible acknowledgment for a deliberate folder entry or successful parent navigation: the same ROM
++* click BASIC makes with EXEC43345. SNDTON=0 and B=0 (SNDDUR=0) give one short pulse; both are set explicitly
++* because BASIC EXEC supplied them implicitly. Clobbers A,B,X,U and CC; nothing is live at either call site.
++Click   clr >$008c
++        clrb
++        jmp >$a951
+ EnterDir ldb >SAVEDCMD
+         cmpb #14
+         lbeq FlowReturn
++        bsr Click
+         ldx #DGEN
+         ldy #BRIDGE
+         jsr Copy4
+diff --git a/SRC512/ML/SRC/PRESENT.ASM b/SRC512/ML/SRC/PRESENT.ASM
+index 8cc7572..78e0d55 100644
+--- a/SRC512/ML/SRC/PRESENT.ASM
++++ b/SRC512/ML/SRC/PRESENT.ASM
+@@ -280,6 +280,7 @@ Parent  ldb >FLAGS
+         lda >COMMAND
+         cmpa #1
+         beq NoWork
++        bsr Click
+         lda #12
+ Navigate clr >ERR
+         clr >RAWERR

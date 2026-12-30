@@ -1,0 +1,21 @@
+* Bank0 metadata; bank1 code5300..56FF and raw records5700..5FFF.
+CAP     equ 144
+CACHE   equ $5700
+CV      equ $3b40
+USED    equ $3b41
+ORIGIN  equ $3b42
+MODE    equ $3b46
+FILTER  equ $3b47
+ANCHOR  equ $3b48
+SWAP    equ $3b58
+HROOT   equ $3b68
+HLIMIT  equ $3b69
+HCHILD  equ $3b6a
+HINDEX  equ $3b6b
+SCANBASE equ $3b6c
+NEED    equ $3b70
+SCANNING equ $3b74
+STARGET equ $3b30
+SSRC    equ $3b3a
+SDEST   equ $3b3c
+SFILLED equ $3b39

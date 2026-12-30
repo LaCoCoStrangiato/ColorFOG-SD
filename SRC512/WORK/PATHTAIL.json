@@ -1,0 +1,8 @@
+{
+  "seed": "../VCCTEST/FASTPATH/FASTPATH.DSK",
+  "imageSha256": "20929ed853b8eac38bae00e638a7b4ade322a8b5ec2833fb6df15c36e8edcfd7",
+  "utilities": {
+    "seed": "../VCCTEST/FASTPATH/CFUTILS.DSK",
+    "imageSha256": "d8de9d8cd4b2a59e7a3995d36dc0af591d9c59976cf96b9293afff4477381092"
+  }
+}

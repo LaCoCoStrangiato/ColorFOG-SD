@@ -1,0 +1,124 @@
+== ym-y1.log ==
+ym map ctrl-first: OF=0 [Y.....]
+ym CHECK item1 Ctrl+click marks first file (FS=1, no menu) PASS
+ym CHECK item1 first name now yellow (count equals its old colour-6 count, no colour 6 left) PASS
+ym CHECK item1 no other name changed PASS
+ym CHECK item10 outside regions unchanged PASS
+ym CHECK item10 bevel and pointer unchanged PASS
+ym map four-marked: OF=0 [YYY.Y.]
+ym CHECK item2 four marked PASS
+ym CHECK item2 marked names are exactly cells 1,2,3,5 (BAS x3 and the default-colour FHEDIT.BAZ) PASS
+ym CHECK item2 default-colour (15) file turned yellow and lost its colour 15 text PASS
+ym CHECK item10 outside regions unchanged with marks PASS
+ym CHECK item10 bevel pixel count unchanged PASS
+ym after-clear: BX=214 BY=62 F=3 OF=0 FS=0 DR=0 FC=6 CX=151 CY=183 line=132 bevel=212 ptr=4 S=0 T=[]
+ym map after-clear: OF=0 [......]
+ym CHECK item5 menu Clear: FS=0 and no yellow left PASS
+ym CHECK item5 original file colours restored in every cell PASS
+ym CHECK item5 default-colour file text restored exactly PASS
+ym CHECK item10 outside regions unchanged after clear PASS
+ym CHECK item10 bevel pixels same PASS
+SUMMARY failures=0
+
+== ym-y1b.log ==
+ym map ctrl-enter-first: OF=0 [Y.....]
+ym CHECK item1 Ctrl+Enter marks the first file (FS=1, no menu, yellow) PASS
+ym dup: BX=6 BY=62 F=1 OF=0 FS=1 DR=0 FC=6 CX=151 CY=183 line=132 bevel=212 ptr=4 S=-1 T=[1 file selected]
+ym CHECK duplicate Ctrl+Enter still rejected (FS=1, still yellow) PASS
+ym map ctrl-enter-second: OF=0 [YY....]
+ym CHECK item1 next file marked by Ctrl+Enter (FS=2, cells 1,2 yellow) PASS
+ym CHECK item10 outside regions unchanged PASS
+ym CHECK item10 bevel pixels same PASS
+ym after-plain: BX=6 BY=78 F=4 OF=0 FS=0 DR=0 FC=6 CX=151 CY=183 line=138 bevel=212 ptr=4 S=-1 T=[]
+ym map after-plain: OF=0 [......]
+ym CHECK item6 plain click on another file: marks cleared (FS=0), selection moved, no yellow PASS
+ym CHECK item6 original file colours restored in every cell PASS
+ym CHECK item10 outside regions unchanged after plain-click clear PASS
+SUMMARY failures=0
+
+== ym-y2.log ==
+exit=1
+ym map page1-marked: OF=0 [Y.Y..........Y.....Y....]
+ym CHECK page 1: marks 1,3,14,20 yellow, nothing else PASS
+ym page2: BX=6 BY=142 F=28 OF=12 FS=4 DR=1 FC=28 CX=151 CY=183 line=132 bevel=212 ptr=4 S=-1 T=[]
+ym map page2: OF=12 [.Y.....Y........]
+ym CHECK item3 page 2 (OF=12): ordinals 14,20 shown yellow at cells 2 and 8; no other PASS
+ym map page2-after-mark: OF=12 [.Y.....Y.....Y..]
+ym CHECK page 2: ordinal 26 marked yellow too (cell 14) PASS
+ym page1-again: BX=6 BY=62 F=1 OF=0 FS=5 DR=1 FC=28 CX=151 CY=183 line=135 bevel=212 ptr=4 S=-1 T=[]
+ym map page1-again: OF=0 [Y.Y..........Y.....Y....]
+ym CHECK item3 back on page 1: 1,3,14,20 yellow (26 not on this page) PASS
+    + FullyQualifiedErrorId : NativeCommandError
+
+== ym-y3.log ==
+ym after-24: BX=214 BY=174 F=24 OF=0 FS=24 DR=1 FC=28 CX=151 CY=183 line=138 bevel=212 ptr=4 S=-1 T=[24 files selected]
+ym map after-24: OF=0 [YYYYYYYYYYYYYYYYYYYYYYYY]
+ym CHECK item4 24 files marked (FS=24) PASS
+ym CHECK item4 all 24 names on page 1 yellow PASS
+ym map on-25: OF=12 [YYYYYYYYYYYY....]
+ym try-25th: BX=6 BY=126 F=25 OF=12 FS=24 DR=1 FC=28 CX=151 CY=183 line=135 bevel=212 ptr=4 S=-1 T=[]
+ym map try-25th: OF=12 [YYYYYYYYYYYY....]
+ym CHECK item4 25th mark rejected: FS stays 24, no menu PASS
+ym CHECK item4 ordinal 25 (cell 13 on page 2) not yellow; ordinals 13..24 (cells 1..12) yellow PASS
+SUMMARY failures=0
+
+== ym-y4.log ==
+ym map marked: OF=0 [YY....]
+ym CHECK two marked on drive 0 PASS
+ym map on-home: OF=0 [........................]
+ym CHECK item7 after drive change: FS=0, DR=1, no highlighted names PASS
+ym map back-on-0: OF=0 [......]
+ym CHECK item7 back on drive 0: FS=0 and no highlight carried over PASS
+ym CHECK item7 no yellow pixel in any name cell PASS
+SUMMARY failures=0
+
+== ym-y5h.log ==
+ym map marked: OF=0 [YY....]
+ym help-open size=2118 line=41
+ym after-help: BX=110 BY=62 F=2 OF=0 FS=2 DR=0 FC=6 CX=151 CY=183 line=131 bevel=212 ptr=4 S=0 T=[]
+ym map after-help: OF=0 [YY....]
+ym CHECK item8 HELP return: FS=2, marked names yellow again, nothing else PASS
+ym CHECK item8 HELP return: bevel pixels same PASS
+SUMMARY failures=0
+
+== ym-y5c.log ==
+ym map marked: OF=0 [YY....]
+ym CHECK menu on Copy (S=3) PASS
+ym after-cancel: BX=110 BY=62 F=2 OF=0 FS=2 DR=0 FC=6 CX=151 CY=183 line=132 bevel=212 ptr=4 S=0 T=[]
+ym map after-cancel: OF=0 [YY....]
+ym CHECK item8 cancelled Copy returns with FS=2 and the marked names yellow PASS
+ym CHECK item8 cancelled Copy: bevel pixels same PASS
+SUMMARY failures=0
+
+== ym-y6.log ==
+ym CHECK PIC.PM3 listed PASS
+ym map marked: OF=0 [Y....Y]
+ym CHECK item9 with marks the menu offers Group (not View) for the .PM3 file, so a picture view cannot start while files are marked PASS
+ym CHECK cleared PASS
+ym CHECK FS=0 menu offers View PASS
+ym viewln 0 line=674 size=17988
+ym after-view: BX=214 BY=78 F=6 OF=0 FS=0 DR=0 FC=6 CX=151 CY=183 line=138 bevel=212 ptr=4 S=0 T=[PM3]
+ym CHECK item9 after the picture view: FS=0, no highlight PASS
+ym CHECK item9 list region pixel-identical to before the view PASS
+ym CHECK item9 bevel pixels same PASS
+SUMMARY failures=0
+
+== ym-y7.log ==
+exit=0
+ym dsk control-scroll-down-FS0 polls=4623 ms=2836 dskchanges=0 start-dsk=02011111
+ym dsk control-scroll-up-FS0 polls=4287 ms=2699 dskchanges=0 start-dsk=02011111
+ym dsk mark-third (detector check: write expected) polls=3472 ms=2199 dskchanges=3 start-dsk=03011E0A
+ym dsk mark-third (detector check: write expected) t=532 line=948 dsk=03011E0A>03010040
+ym dsk mark-third (detector check: write expected) t=614 line=89 dsk=03010040>02011E0A
+ym dsk mark-third (detector check: write expected) t=698 line=34 dsk=02011E0A>03011E0A
+ym dsk scroll-down-FS3 polls=4902 ms=2732 dskchanges=0 start-dsk=03011E0A
+ym dsk scroll-up-FS3 polls=6057 ms=3133 dskchanges=0 start-dsk=03011E0A
+ym dsk menu-Clear-FS3 polls=4207 ms=3007 dskchanges=4 start-dsk=03011E0A
+ym dsk menu-Clear-FS3 t=681 line=948 dsk=03011E0A>03010040
+ym dsk menu-Clear-FS3 t=757 line=94 dsk=03010040>02011105
+ym dsk menu-Clear-FS3 t=759 line=94 dsk=02011105>02011E0A
+ym dsk menu-Clear-FS3 t=760 line=94 dsk=02011E0A>03011E0A
+ym after-clear: BX=6 BY=62 F=1 OF=0 FS=0 DR=1 FC=28 CX=151 CY=183 line=138 bevel=212 ptr=4 S=0 T=[]
+ym map after-clear: OF=0 [........................]
+SUMMARY failures=0
+

@@ -1,0 +1,31 @@
+VCC 2.1.9.3, RGB, SDC-DOS 1.75, throttled, double-speed clock enabled.
+Sampled fields are elapsed milliseconds, BASIC line, counter D and input or event.
+The default timeout uses the observed counter because the observer can miss the subsequent LOAD entry line.
+Each shortcut run finished in the FOG browser. The two chooser runs selected FOG with F.
+
+control default route
+first poll 12420,105,2,
+threshold 15916,105,151,
+boot to FOG with prompt wait excluded 25091 ms
+
+default default route
+first poll 12405,105,1,
+threshold 14323,105,86,
+boot to FOG with prompt wait excluded 23573 ms
+
+f2 chooser
+input 12622,105,10,f2
+observed 12899,125,11,
+
+right chooser
+input 12583,105,10,right
+observed 12851,125,11,
+
+space skip
+input 12587,105,10,space
+input 12819,105,21,space
+observed 13096,200,151,early-load
+
+left skip
+input 12652,105,10,left
+observed 12658,130,151,

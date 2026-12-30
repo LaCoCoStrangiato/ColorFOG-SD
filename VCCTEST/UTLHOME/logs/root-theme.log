@@ -1,0 +1,12 @@
+﻿{"RamAddress":"0xC174020","Bytes":524288,"Line":72,"MemSiz":32511,"Signature":"FOG","Text":"DISK EXTENDED COLOR BASIC 2.1\r\nCOPR. 1982, 1986 BY TANDY\r\nUNDER LICENSE FROM MICROSOFT\r\nAND MICROWARE SYSTEMS CORP.\r\n\r\nSDC-DOS 1.75  CC3\r\n\r\nOK\r\nDRIVE0:RUN\"FOG\"\r\n\r\n\r\n\r\n\r\n\r\n\r\n"}
+1311,17903,126
+1318,17903,128
+1324,17903,135
+1335,17903,130
+PASS cold startup reads configured root on HOME 0 /
+step=root Utilities PASS HD=0 DR=1 DN=1 Def=1 Lit=1 Files=UTIL.BAS|FOGDAT.BAS|ERRCODE.BAS
+PASS root Utilities mount and tracking /CFUTILS.DSK
+step=HOME before SETUP PASS HD=0 DR=0 DN=0 Def=0 Lit=0 Files=FOG.BAS|FOG.BAZ|SETUP.BAZ
+aim at=(275,12) CX=271 CY=12
+PASS SETUP reads configured root /
+PASS backspace clears working text []

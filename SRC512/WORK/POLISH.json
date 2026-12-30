@@ -1,0 +1,48 @@
+{
+  "commit": "685f1574fade9c19a16ee4e909646d59ab31e2dd",
+  "home": {
+    "name": "POLISH.DSK",
+    "imageSha256": "fe349e67dcc9c887e20d180161ec9964cb7cf113dc8d23700c8f161ebb33d840"
+  },
+  "utilities": {
+    "name": "CFUTILS.DSK",
+    "imageSha256": "d8de9d8cd4b2a59e7a3995d36dc0af591d9c59976cf96b9293afff4477381092"
+  },
+  "factory": {
+    "button": 4,
+    "drive": 3,
+    "previousLabel": " 0 "
+  },
+  "configSeed": {
+    "path": "RES/FOG-RELEASE.CFG",
+    "sha256": "bf4552b868149f31c6d0d91d16e748fe0bd7d27666aa42f3a7c0aa640292ccd5",
+    "source": "FOG.CFG extracted unchanged from Robert's physically edited references/RELFIN_MAGIC.DSK (reference disk SHA-256 ccdfee5908ec1a4408af815e6ddf948225f873d1e8a89fac6b6328fd20e3a13c; extracted FOG.CFG 5d5307bf67789fdfbb995562529a1febd9e8555c51ef4c591b6db2a20f73ba21), with one correction: Magic's role colours TC = 0 and MC = 15 in both the Magic theme unit (slot 1) and the active configuration (record 1); every other byte is as Robert left it (VCCTEST/GOLD/tools/make-gold.cjs). Earlier seeds: RELPOL 9d195a85...f285, RELFIN 67711be5...3f63",
+    "factoryMap": "as-is"
+  },
+  "diskops": {
+    "path": "DISKOPS.BAZ",
+    "marker": "DISKOPS-261227.1",
+    "sha256": "36ce33d9a2d1030c574fdd70a21620787e29113a576a632e4692aa14f6ec9bbd",
+    "sha256Basis": "LF-normalized ASCII text (the committed blob); a Windows autocrlf checkout has the same pin. Codex's BUILD.json files list the CRLF working-tree hash of the same source.",
+    "source": "CoCo DOG (Codex), INFODRAW commit 8119e0a (integrated at 33b4d4c), marker DISKOPS-261227.1: Disk INFO draws its HELP-style frame directly (line 711) with no artwork cache, so banks 2B-2D stay unallocated; 15,719 tokenized bytes, seven granules; the NOFMT guard at lines 408 and 430 is token-identical to DISKOPS-261226.2 (NOFMT commit 6ce634a, integrated at bc296e3), so every Format request still ends in the refusal notice. Replaces FACTORY's DISKOPS-261224.2 (pin fb72bd23b4d0c09ec22a8a64eef496abbab19935d0c9b2764b81479ed6fb6a40, tag factory-261225.2-hw-accepted), which is superseded and unsuitable for release because physical Format erased the wrong device; ASCII source tokenized into HOME at build time. The builder refuses any DISKOPS whose line 2, line 430 and line 408 do not match the NOFMT restriction."
+  },
+  "acceptedBuilds": {
+    "CFSD512": {
+      "omitConfig": true,
+      "status": "Physically accepted by Robert Emery on 2026-12-27 (operator-reported 8 PASS, 0 FAIL, 0 Other; initial ?MEM 22824, final 499; annotated tag cfsd512-261227.4-hw-accepted on 886d004a16aa74b72109b14563406eb7e6871451). The build identity had been authorized earlier the same day, which was not hardware acceptance. Technical acceptance is not licensing clearance or publication authorization.",
+      "checkpoint": "Final CFSD512 (hardware accepted): INFODRW2 (Codex commit fe36f5aa725ed6d8dbe607ef91fd3b477e3234d6, physically accepted 2026-12-27) plus Robert's verified FOG.HLP (565cf8cd...ea0b, record 70) and the final Loader acknowledgment (FOGLoader-261227.4); built on NOFMT (tag nofmt-261226.2-hw-accepted, physically accepted 2026-12-26)",
+      "homeSha256": "bacdc00990d145ec252141cc21880267c441fdac1b8e9c8439b94eb662b6baa7",
+      "previousCanonicalHomeSha256": "915a5430154061bbe3fa277d6a3cc62ad8285a1b0f9ad42a89ce834803b2842f",
+      "previousCanonicalNote": "The previous canonical build (commit ebd9d2d, INFODRW2 sources with the earlier HELP text and FOGLoader-261227.3). The final HOME differs from it only in FOG.BAS (lines 2 and 505) and FOG.HLP (record 70).",
+      "physicallyAcceptedImageSha256": "72bbfedd8b985276d62045c6028383777885ad78cfc95a30707d048a80959878",
+      "physicallyAcceptedImageNote": "Historical evidence: the physically accepted INFODRW2 image (2026-12-27) is VCCTEST/INFODRW2/INFODRW2.DSK (Codex patched FOG.BAS in place). The builder output differs from it in 606 bytes, all after the end of file in the last granule of FOG.BAS (g32) and DISKOPS.BAZ (g8), where the accepted image keeps residue of earlier versions and the builder output holds 0xFF. Every file payload, chain, directory entry and the FAT are identical.",
+      "utilitiesSha256": "a584441da302088322162976ff5707827ac1b369540db891055dbc0fcd36a10f",
+      "note": "CFSD512.DSK is the distributed HOME image name. The previous baseline (NOFMT, HOME af5cbf48e895c368ac70ac5c7c4e22ae8447990deda7d5b63e3cf1b8c2bf9c03, byte-identical to VCCTEST/NOFMT/NOFMT.DSK) is rebuilt by commit 92cb9cc. Only a build run under this name asserts these hashes. The expected identity advances only on Robert's authorization; hardware acceptance is recorded separately. Other candidate names are unconstrained."
+    }
+  },
+  "help": {
+    "path": "WORK/FOG.HLP",
+    "sha256": "565cf8cd9b25a6c2c69ed29ab66eb6da06d04b95005ae99a4a28c9f6eaacea0b",
+    "source": "FOG.HLP extracted unchanged from Robert's HELPEDIT.DSK (disk SHA-256 8559e2f70fb398caa0876dfe7cf3805e367baed89b46849591f78435d3f74551; 6,512 bytes, 176 records) after his HELP editorial review; only record 70 differs from the previous text (FOG module 10, page 1, line 4: '0-9: Select a drive or button'), verified by Codex and again here (VCCTEST/HELPEDIT). Previous text 7e45242041930cd03b4ad4c7e82045541ad0d14d248f22c5cd6abf84155eb36a, extracted unchanged from references/RELFIN_MAGIC.DSK (ccdfee59...a13c; 6,512 bytes, 176 records, validated against the reader format); Robert's text, not rewritten. Earlier texts: RELPOL 881579b5...0a39 (6,882 bytes), RELFIN 405bc838...1f72 (6,882 bytes)"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "seed": "../VCCTEST/BEVEL/BEVEL.DSK",
+  "imageSha256": "48909f63969baf573780d4deed8476e6fe4f31519c70daef8b0c4cce25d4ffdd",
+  "utilities": {
+    "seed": "../VCCTEST/BEVEL/CFUTILS.DSK",
+    "imageSha256": "d8de9d8cd4b2a59e7a3995d36dc0af591d9c59976cf96b9293afff4477381092"
+  }
+}

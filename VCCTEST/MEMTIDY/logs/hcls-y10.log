@@ -1,0 +1,30 @@
+show=start HD=1 DR=1 DN=1 Def=1 Lit=1 Labels=[ 0][ 1][ 2][][ 3][] Files=FOG.BAS|FOG.BAZ|SETUP.BAZ line=135
+step=drive0 PASS HD=1 DR=0 DN=0 Def=0 Lit=0 Files=UTIL.BAS|FOGDAT.BAS|ERRCODE.BAS
+ym start: BX=6 BY=62 F=1 OF=0 FS=0 DR=0 FC=6 CX=151 CY=183 line=134 bevel=212 ptr=4 S=-1 T=[]
+ym hcls drive 0 listing (GOSUB42 on drive change) E6E2=20 E6E7=A0
+ym CHECK HCLS operands normal after drive 0 listing (GOSUB42 on drive change) (E6E2=20, E6E7=A0) PASS
+ym m1: BX=6 BY=62 F=1 OF=0 FS=1 DR=0 FC=6 CX=21 CY=69 line=136 bevel=212 ptr=4 S=-1 T=[1 file selected]
+ym m2: BX=110 BY=62 F=2 OF=0 FS=2 DR=0 FC=6 CX=126 CY=69 line=135 bevel=212 ptr=5 S=-1 T=[2 files selected]
+ym map marked: OF=0 [YY....]
+ym hcls marking E6E2=20 E6E7=A0
+ym CHECK HCLS operands normal after marking (E6E2=20, E6E7=A0) PASS
+ym list-open: BX=110 BY=62 F=2 OF=0 FS=2 DR=0 FC=6 CX=21 CY=51 line=815 bevel=0 ptr=3 S=-1 T=[]
+ym hcls marked-list popup (line 810 GOSUB42) E6E2=20 E6E7=A0
+ym CHECK HCLS operands normal after marked-list popup (line 810 GOSUB42) (E6E2=20, E6E7=A0) PASS
+ym list-closed: BX=110 BY=62 F=2 OF=0 FS=2 DR=0 FC=6 CX=151 CY=183 line=132 bevel=212 ptr=4 S=-1 T=[]
+ym hcls closing the marked-list popup E6E2=20 E6E7=A0
+ym CHECK HCLS operands normal after closing the marked-list popup (E6E2=20, E6E7=A0) PASS
+ym after-help: BX=110 BY=62 F=2 OF=0 FS=2 DR=0 FC=6 CX=151 CY=183 line=131 bevel=212 ptr=4 S=0 T=[]
+ym map after-help: OF=0 [YY....]
+ym hcls HELP return (line 1166 GOSUB42) E6E2=20 E6E7=A0
+ym CHECK HCLS operands normal after HELP return (line 1166 GOSUB42) (E6E2=20, E6E7=A0) PASS
+ym CHECK HELP return kept FS=2 and both names yellow PASS
+ym after-clear: BX=110 BY=62 F=2 OF=0 FS=0 DR=0 FC=6 CX=151 CY=183 line=132 bevel=212 ptr=4 S=0 T=[]
+ym map after-clear: OF=0 [......]
+ym hcls menu Clear E6E2=20 E6E7=A0
+ym CHECK HCLS operands normal after menu Clear (E6E2=20, E6E7=A0) PASS
+ym CHECK menu Clear: FS=0 and no yellow PASS
+step=home PASS HD=1 DR=1 DN=1 Def=1 Lit=1 Files=FOG.BAS|FOG.BAZ|SETUP.BAZ
+ym hcls drive change to HOME E6E2=20 E6E7=A0
+ym CHECK HCLS operands normal after drive change to HOME (E6E2=20, E6E7=A0) PASS
+SUMMARY failures=0

@@ -1,0 +1,10 @@
+show=start HD=1 DR=1 DN=1 Def=1 Lit=1 Labels=[ 0][ 1][ 2][][ 3][] Files=FOG.BAS|FOG.BAZ|SETUP.BAZ line=130
+step=drive0 PASS HD=1 DR=0 DN=0 Def=0 Lit=0 Files=UTIL.BAS|FOGDAT.BAS|ERRCODE.BAS
+ym c1: BX=6 BY=62 F=1 OF=0 FS=1 DR=0 FC=6 CX=21 CY=69 line=135 bevel=212 ptr=4 S=-1 T=[1 file selected]
+ym c2: BX=110 BY=62 F=2 OF=0 FS=2 DR=0 FC=6 CX=126 CY=69 line=131 bevel=212 ptr=5 S=-1 T=[2 files selected]
+ym c3: BX=214 BY=62 F=3 OF=0 FS=3 DR=0 FC=6 CX=226 CY=69 line=134 bevel=212 ptr=5 S=-1 T=[3 files selected]
+ym c5: BX=110 BY=78 F=5 OF=0 FS=4 DR=0 FC=6 CX=126 CY=81 line=138 bevel=212 ptr=5 S=-1 T=[4 files selected]
+ym dup3: BX=110 BY=78 F=3 OF=0 FS=4 DR=0 FC=6 CX=226 CY=69 line=132 bevel=212 ptr=5 S=-1 T=[4 files selected]
+ym idle: BX=110 BY=78 F=3 OF=0 FS=4 DR=0 FC=6 CX=226 CY=69 line=138 bevel=212 ptr=5 S=-1 T=[4 files selected]
+ym after-enter: BX=110 BY=78 F=5 OF=0 FS=0 DR=0 FC=6 CX=226 CY=69 line=135 bevel=212 ptr=5 S=-1 T=[]
+SUMMARY failures=0

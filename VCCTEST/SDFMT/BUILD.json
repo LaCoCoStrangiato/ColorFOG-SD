@@ -1,0 +1,66 @@
+{
+  "candidate": "SDFMT",
+  "status": "Pending physical acceptance",
+  "baseline": {
+    "source": "aff4bf4dd8f6a0ad5455b1f7c285192908f5b80e",
+    "tag": "factory-261225.2-hw-accepted",
+    "physicalRecord": "9c5e70a",
+    "homeSha256": "ae333a2c0280ff1963945c690506ea7cb9f16d92ba10ecb0c1b211bbca1b3d71",
+    "utilitiesSha256": "a584441da302088322162976ff5707827ac1b369540db891055dbc0fcd36a10f"
+  },
+  "artifact": {
+    "home": "SDFMT.DSK",
+    "homeSha256": "77ae309a76f44f4bd2f3942bda47a31fd823cf088fb40733a87041457312be06",
+    "utilities": "CFUTILS.DSK",
+    "utilitiesSha256": "a584441da302088322162976ff5707827ac1b369540db891055dbc0fcd36a10f",
+    "homeFreeGranules": 3,
+    "utilitiesFreeGranules": 44,
+    "homeFiles": 22,
+    "changedPayloads": [
+      "DISKOPS.BAZ"
+    ],
+    "repeatedHomeSha256": "77ae309a76f44f4bd2f3942bda47a31fd823cf088fb40733a87041457312be06",
+    "shipsWithoutFogCfg": true
+  },
+  "module": {
+    "marker": "DISKOPS-261226.1",
+    "path": "SRC512/DISKOPS.BAZ",
+    "asciiSha256": "46d009b5d36b369983a35583ee2d61f2feb6680b9068461a4826958ab3896b31",
+    "installedSha256": "74b6764ed5899a84ed86e16bf3282a2aea3cde8dfb6241deddc4e652d5fb5586",
+    "baselineTokenizedBytes": 15864,
+    "tokenizedBytes": 16207,
+    "installedBytes": 16210,
+    "granules": 8,
+    "remainingAllocationBytes": 2222,
+    "bytesOverSevenGranules": 82,
+    "stringReservationBytes": 2200,
+    "integratedIdleFre0": {
+      "baseline": 4062,
+      "candidate": 3705
+    },
+    "standaloneIdleFre0": {
+      "baseline": 4016,
+      "candidate": 3666
+    },
+    "changedTokenizedLines": [
+      2,
+      134,
+      135,
+      142,
+      148,
+      170,
+      180,
+      182,
+      430,
+      431,
+      432,
+      434,
+      441,
+      705,
+      728,
+      729,
+      740,
+      744
+    ]
+  }
+}

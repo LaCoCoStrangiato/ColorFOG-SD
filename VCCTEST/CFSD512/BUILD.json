@@ -1,0 +1,630 @@
+{
+  "acceptedBaselineSha256": "0f4981a3f513f9c5fb6668df1f457d9641be4730b9c80a21f8b05a89e59ae687",
+  "deploy": false,
+  "residentFOG": {
+    "before": 18209,
+    "after": 18046
+  },
+  "baseCommit": "685f1574fade9c19a16ee4e909646d59ab31e2dd",
+  "omitConfig": true,
+  "factory": null,
+  "configSeed": null,
+  "diskops": {
+    "path": "DISKOPS.BAZ",
+    "marker": "DISKOPS-261227.1",
+    "sha256": "36ce33d9a2d1030c574fdd70a21620787e29113a576a632e4692aa14f6ec9bbd",
+    "sha256Basis": "LF-normalized ASCII text (the committed blob); a Windows autocrlf checkout has the same pin. Codex's BUILD.json files list the CRLF working-tree hash of the same source.",
+    "source": "CoCo DOG (Codex), INFODRAW commit 8119e0a (integrated at 33b4d4c), marker DISKOPS-261227.1: Disk INFO draws its HELP-style frame directly (line 711) with no artwork cache, so banks 2B-2D stay unallocated; 15,719 tokenized bytes, seven granules; the NOFMT guard at lines 408 and 430 is token-identical to DISKOPS-261226.2 (NOFMT commit 6ce634a, integrated at bc296e3), so every Format request still ends in the refusal notice. Replaces FACTORY's DISKOPS-261224.2 (pin fb72bd23b4d0c09ec22a8a64eef496abbab19935d0c9b2764b81479ed6fb6a40, tag factory-261225.2-hw-accepted), which is superseded and unsuitable for release because physical Format erased the wrong device; ASCII source tokenized into HOME at build time. The builder refuses any DISKOPS whose line 2, line 430 and line 408 do not match the NOFMT restriction."
+  },
+  "help": {
+    "path": "WORK/FOG.HLP",
+    "sha256": "565cf8cd9b25a6c2c69ed29ab66eb6da06d04b95005ae99a4a28c9f6eaacea0b",
+    "source": "FOG.HLP extracted unchanged from Robert's HELPEDIT.DSK (disk SHA-256 8559e2f70fb398caa0876dfe7cf3805e367baed89b46849591f78435d3f74551; 6,512 bytes, 176 records) after his HELP editorial review; only record 70 differs from the previous text (FOG module 10, page 1, line 4: '0-9: Select a drive or button'), verified by Codex and again here (VCCTEST/HELPEDIT). Previous text 7e45242041930cd03b4ad4c7e82045541ad0d14d248f22c5cd6abf84155eb36a, extracted unchanged from references/RELFIN_MAGIC.DSK (ccdfee59...a13c; 6,512 bytes, 176 records, validated against the reader format); Robert's text, not rewritten. Earlier texts: RELPOL 881579b5...0a39 (6,882 bytes), RELFIN 405bc838...1f72 (6,882 bytes)"
+  },
+  "defaultFont": "IBM.FNT",
+  "fontDistribution": {
+    "homeKeeps": [
+      "FOG.FNT",
+      "FONTS.FOG"
+    ],
+    "homeRemoved": [
+      "COCO3.FNT",
+      "IBM.FNT",
+      "HIR.FNT",
+      "KAT.FNT",
+      "FOG.USR"
+    ],
+    "utilitiesAdded": [
+      "COCO3.FNT",
+      "DIGITAL.FNT",
+      "HIR.FNT",
+      "IBM.FNT",
+      "ITALICS.FNT",
+      "KAT.FNT",
+      "NEWAVE.FNT",
+      "STYLE.FNT"
+    ]
+  },
+  "modules": {
+    "SETUP.BAZ": [
+      18240,
+      16117
+    ],
+    "FOGOPS.BAZ": [
+      7973,
+      8482
+    ]
+  },
+  "nonresidentINFO": {
+    "before": 4542,
+    "after": 5158
+  },
+  "native": {
+    "helperBefore": 4606,
+    "helperAfter": 4550,
+    "helperReservation": 4608,
+    "entryStack": false,
+    "ejectBefore": 189,
+    "ejectAfter": 189,
+    "adapter": {
+      "used": 242,
+      "reserved": 256
+    },
+    "sorter": {
+      "used": 1022,
+      "reserved": 1024
+    },
+    "host": {
+      "codeEnd": 13307,
+      "codeLimit": 13312
+    },
+    "checksums": {
+      "helper": 34263,
+      "adapter": 21926,
+      "host": 12457,
+      "sorter": 23836,
+      "legacy": 40272
+    }
+  },
+  "candidates": [
+    {
+      "seed": "VCCTEST\\POLISH\\POLISH.DSK",
+      "seedSha256": "fe349e67dcc9c887e20d180161ec9964cb7cf113dc8d23700c8f161ebb33d840",
+      "rebuiltModules": [
+        "FOG.BAS",
+        "FOG.BAZ",
+        "SETUP.BAZ",
+        "THEME.BAZ",
+        "FOGOPS.BAZ",
+        "HELP.BAZ",
+        "INFO.BAZ"
+      ],
+      "replacedResources": [
+        "FOG.HLP",
+        "SDCX.BIN",
+        "SDCGUI.BIN",
+        "FOG.FNT"
+      ],
+      "renames": {
+        "SDCX.BIN": "CFSDX.BIN"
+      },
+      "scrubbed": [
+        {
+          "name": "FOG.CFG",
+          "granules": [
+            51
+          ]
+        }
+      ],
+      "output": ".scratch\\relbuild2\\CFSD512.DSK",
+      "sha256": "bacdc00990d145ec252141cc21880267c441fdac1b8e9c8439b94eb662b6baa7",
+      "freeGranules": 4,
+      "freeBytes": 9216,
+      "files": [
+        {
+          "name": "FOG.BAS",
+          "slot": 0,
+          "type": 0,
+          "ascii": 0,
+          "bytes": 8117,
+          "granules": 4,
+          "chain": [
+            35,
+            34,
+            33,
+            32
+          ],
+          "sha256": "ba5a2bb47ed1d34c456d152272320d09333cd33fb4d5bdeda47c6de8a5d08584"
+        },
+        {
+          "name": "FOG.BAZ",
+          "slot": 1,
+          "type": 0,
+          "ascii": 0,
+          "bytes": 18049,
+          "granules": 8,
+          "chain": [
+            48,
+            49,
+            50,
+            57,
+            62,
+            63,
+            64,
+            31
+          ],
+          "sha256": "0dadd08641122cb544ee6a27294e77bb82e22ab3b386931f7a70cc6592d2421d"
+        },
+        {
+          "name": "SETUP.BAZ",
+          "slot": 2,
+          "type": 0,
+          "ascii": 0,
+          "bytes": 16120,
+          "granules": 7,
+          "chain": [
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42
+          ],
+          "sha256": "4d3c299aebafdd1069a1b4fdae72dca6337774a061443666cb93168cd4956c90"
+        },
+        {
+          "name": "THEME.BAZ",
+          "slot": 3,
+          "type": 0,
+          "ascii": 0,
+          "bytes": 9982,
+          "granules": 5,
+          "chain": [
+            43,
+            30,
+            29,
+            28,
+            27
+          ],
+          "sha256": "90f49e5f13b0186c02c0773b7fac09ae1a746586918ef227c2de36ebfadbef6b"
+        },
+        {
+          "name": "GROUP.BAZ",
+          "slot": 4,
+          "type": 0,
+          "ascii": 0,
+          "bytes": 8002,
+          "granules": 4,
+          "chain": [
+            44,
+            24,
+            21,
+            20
+          ],
+          "sha256": "ebbbf01b1b33673e8d9922ecf791f576010f2c30d982b484b3abad0fcbc40354"
+        },
+        {
+          "name": "FOGOPS.BAZ",
+          "slot": 5,
+          "type": 0,
+          "ascii": 0,
+          "bytes": 8485,
+          "granules": 4,
+          "chain": [
+            45,
+            46,
+            23,
+            19
+          ],
+          "sha256": "3638ceee5b403337312c1bee2aba012d35bba3221a0414ebf90a1ef20c7efbbf"
+        },
+        {
+          "name": "HELP.BAZ",
+          "slot": 6,
+          "type": 0,
+          "ascii": 0,
+          "bytes": 2121,
+          "granules": 1,
+          "chain": [
+            47
+          ],
+          "sha256": "00ca3d206a81adf42053aa3f5603a34f464570f1273553abdbbb50668b9b3c82"
+        },
+        {
+          "name": "CFSDX.BIN",
+          "slot": 7,
+          "type": 2,
+          "ascii": 0,
+          "bytes": 6340,
+          "granules": 3,
+          "chain": [
+            54,
+            55,
+            56
+          ],
+          "sha256": "e6f503c5433068ae280fa9bce7e3b9cfa8ff64a3ae7f6ebf0d7b7a624ac62e69"
+        },
+        {
+          "name": "FOG.DAT",
+          "slot": 8,
+          "type": 1,
+          "ascii": 255,
+          "bytes": 2051,
+          "granules": 1,
+          "chain": [
+            17
+          ],
+          "sha256": "fddeaf92ccc584b61205e5b46247a0906a2b5851c6c76b964f3fbbef7ee7b558"
+        },
+        {
+          "name": "FONTS.FOG",
+          "slot": 9,
+          "type": 1,
+          "ascii": 255,
+          "bytes": 256,
+          "granules": 1,
+          "chain": [
+            51
+          ],
+          "sha256": "4bd3621e02bdf1e9eac854200bff5b14d974c18950857a537c427615c5e5f2b1"
+        },
+        {
+          "name": "FOG.HLP",
+          "slot": 10,
+          "type": 1,
+          "ascii": 255,
+          "bytes": 6512,
+          "granules": 3,
+          "chain": [
+            65,
+            66,
+            67
+          ],
+          "sha256": "565cf8cd9b25a6c2c69ed29ab66eb6da06d04b95005ae99a4a28c9f6eaacea0b"
+        },
+        {
+          "name": "DISKOPS.BAZ",
+          "slot": 11,
+          "type": 0,
+          "ascii": 0,
+          "bytes": 15722,
+          "granules": 7,
+          "chain": [
+            52,
+            61,
+            14,
+            12,
+            11,
+            10,
+            8
+          ],
+          "sha256": "fbc5884f5420f1c0a5f058934a0a2452278852edbf0967cdba25a6d367868f3a"
+        },
+        {
+          "name": "ERRCODE.DAT",
+          "slot": 12,
+          "type": 1,
+          "ascii": 255,
+          "bytes": 1122,
+          "granules": 1,
+          "chain": [
+            53
+          ],
+          "sha256": "b72a7927d9f5eabf87c419dc6ec0ad3c03c7b8dc9d7ad1b286dc102ca2fb439f"
+        },
+        {
+          "name": "PAL.BIN",
+          "slot": 13,
+          "type": 2,
+          "ascii": 0,
+          "bytes": 78,
+          "granules": 1,
+          "chain": [
+            13
+          ],
+          "sha256": "f53a6d4618afa294af13093510fa587be31bf86b05e38179fa19e0076abd9390"
+        },
+        {
+          "name": "LAUNCH.BIN",
+          "slot": 14,
+          "type": 2,
+          "ascii": 0,
+          "bytes": 603,
+          "granules": 1,
+          "chain": [
+            0
+          ],
+          "sha256": "26e78aaf736a82a75c62622ba5a026744e63c2fde0b75589023b53f3a555ce3d"
+        },
+        {
+          "name": "SDCGUI.BIN",
+          "slot": 15,
+          "type": 2,
+          "ascii": 0,
+          "bytes": 5594,
+          "granules": 3,
+          "chain": [
+            22,
+            18,
+            16
+          ],
+          "sha256": "0fd3e31f0002057d85db2364673c19c3344036be7472cbd672c4ae69719d9e4d"
+        },
+        {
+          "name": "INFO.BAZ",
+          "slot": 16,
+          "type": 0,
+          "ascii": 0,
+          "bytes": 5161,
+          "granules": 3,
+          "chain": [
+            26,
+            25,
+            15
+          ],
+          "sha256": "7259aa59c37be0d95a2fa8f00d43377324dc196e5d5520de433706f132d17e20"
+        },
+        {
+          "name": "FOG.SWP",
+          "slot": 17,
+          "type": 1,
+          "ascii": 255,
+          "bytes": 1152,
+          "granules": 1,
+          "chain": [
+            9
+          ],
+          "sha256": "64f84984e41f80fafec5b81607a3f39d753f13dbc7b98f4cb4d58ededcba380e"
+        },
+        {
+          "name": "FDRV.SWP",
+          "slot": 18,
+          "type": 1,
+          "ascii": 255,
+          "bytes": 16,
+          "granules": 1,
+          "chain": [
+            58
+          ],
+          "sha256": "d1cf984169418542c474606c39e898cc5ab1752221d1aab14bf56b4505257269"
+        },
+        {
+          "name": "FSET.SWP",
+          "slot": 19,
+          "type": 1,
+          "ascii": 255,
+          "bytes": 320,
+          "granules": 1,
+          "chain": [
+            59
+          ],
+          "sha256": "946b23d611330094f542b4b0cf17e240ca3578425c0f4a27ad1c04515ec31e67"
+        },
+        {
+          "name": "FOG.FNT",
+          "slot": 22,
+          "type": 2,
+          "ascii": 0,
+          "bytes": 778,
+          "granules": 1,
+          "chain": [
+            60
+          ],
+          "sha256": "56b3050923a28098acb10a63e8bcc609e4832600cfe2a5dd7c7dcfe69fd7f4ec"
+        },
+        {
+          "name": "LOTUS.PM4",
+          "slot": 25,
+          "type": 2,
+          "ascii": 0,
+          "bytes": 4618,
+          "granules": 3,
+          "chain": [
+            5,
+            2,
+            3
+          ],
+          "sha256": "4f017b330faa4057ea1ab4007de2203a8bf8132ee8320a2b8727741702ee7911"
+        }
+      ]
+    },
+    {
+      "seed": "VCCTEST\\POLISH\\CFUTILS.DSK",
+      "seedSha256": "d8de9d8cd4b2a59e7a3995d36dc0af591d9c59976cf96b9293afff4477381092",
+      "rebuiltModules": [
+        "UTIL.BAS",
+        "FHEDIT.BAZ"
+      ],
+      "replacedResources": [],
+      "renames": {},
+      "scrubbed": [],
+      "output": ".scratch\\relbuild2\\CFUTILS.DSK",
+      "sha256": "a584441da302088322162976ff5707827ac1b369540db891055dbc0fcd36a10f",
+      "freeGranules": 44,
+      "freeBytes": 101376,
+      "files": [
+        {
+          "name": "UTIL.BAS",
+          "slot": 0,
+          "type": 0,
+          "ascii": 0,
+          "bytes": 11211,
+          "granules": 5,
+          "chain": [
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "sha256": "705da10241e87fe46bc74fb09e4d8eaac5e862e6b9d73ff06841fe1f17c9ed57"
+        },
+        {
+          "name": "FOGDAT.BAS",
+          "slot": 1,
+          "type": 0,
+          "ascii": 0,
+          "bytes": 198,
+          "granules": 1,
+          "chain": [
+            40
+          ],
+          "sha256": "f0b343a48f58cd4bb33f19d3994e8559e2506968983591f6e9eb47e666c43eeb"
+        },
+        {
+          "name": "ERRCODE.BAS",
+          "slot": 2,
+          "type": 0,
+          "ascii": 0,
+          "bytes": 200,
+          "granules": 1,
+          "chain": [
+            41
+          ],
+          "sha256": "1440a5ceb527acd44270b6a63a8124e1661945a0401c09630efd1e6d0dd8361b"
+        },
+        {
+          "name": "FOGHELP.BAS",
+          "slot": 3,
+          "type": 0,
+          "ascii": 0,
+          "bytes": 4965,
+          "granules": 3,
+          "chain": [
+            42,
+            43,
+            44
+          ],
+          "sha256": "845b48a592d0faef0bbcaa9f5c7eb975eccad4882d8f128fefcc2b172a786883"
+        },
+        {
+          "name": "FHEDIT.BAZ",
+          "slot": 4,
+          "type": 0,
+          "ascii": 0,
+          "bytes": 12187,
+          "granules": 6,
+          "chain": [
+            45,
+            46,
+            47,
+            48,
+            49,
+            50
+          ],
+          "sha256": "f0027cb75f01e89759858855c0080be49888eff97044a4492241beadc3de2848"
+        },
+        {
+          "name": "COCO3.FNT",
+          "slot": 5,
+          "type": 2,
+          "ascii": 0,
+          "bytes": 778,
+          "granules": 1,
+          "chain": [
+            51
+          ],
+          "sha256": "dc503de7074afaffa6d8ed238871349ea9e344b30fc9f1a387c0bc4bfdc66c68"
+        },
+        {
+          "name": "DIGITAL.FNT",
+          "slot": 6,
+          "type": 2,
+          "ascii": 0,
+          "bytes": 778,
+          "granules": 1,
+          "chain": [
+            52
+          ],
+          "sha256": "7b6c2ac7c215dd8a710bec9b91600aa19d9a1c12ca2a9ffa2de908ae5a73f7cc"
+        },
+        {
+          "name": "HIR.FNT",
+          "slot": 7,
+          "type": 2,
+          "ascii": 0,
+          "bytes": 1034,
+          "granules": 1,
+          "chain": [
+            53
+          ],
+          "sha256": "fc0c5a2af28592ca70589971d4b4114b623d8aa9bbcf5d62b0c62d6f220c4ec0"
+        },
+        {
+          "name": "IBM.FNT",
+          "slot": 8,
+          "type": 2,
+          "ascii": 0,
+          "bytes": 778,
+          "granules": 1,
+          "chain": [
+            54
+          ],
+          "sha256": "56b3050923a28098acb10a63e8bcc609e4832600cfe2a5dd7c7dcfe69fd7f4ec"
+        },
+        {
+          "name": "ITALICS.FNT",
+          "slot": 9,
+          "type": 2,
+          "ascii": 0,
+          "bytes": 778,
+          "granules": 1,
+          "chain": [
+            55
+          ],
+          "sha256": "f42f9f1fcec2f707a9eed1eed0a7fcc7a7bcd4e7409a62d4ce54e047ed07a25d"
+        },
+        {
+          "name": "KAT.FNT",
+          "slot": 10,
+          "type": 2,
+          "ascii": 0,
+          "bytes": 1034,
+          "granules": 1,
+          "chain": [
+            56
+          ],
+          "sha256": "c1888c8c2d2b99c43b79dfce30cab090be78c9284df2e8fea589df8cfeca1470"
+        },
+        {
+          "name": "NEWAVE.FNT",
+          "slot": 11,
+          "type": 2,
+          "ascii": 0,
+          "bytes": 1034,
+          "granules": 1,
+          "chain": [
+            57
+          ],
+          "sha256": "2cacd06dc58aff41f4e9386cafe22b34ecb0f16cc4bfabce946bb28d4dad7fb6"
+        },
+        {
+          "name": "STYLE.FNT",
+          "slot": 12,
+          "type": 2,
+          "ascii": 0,
+          "bytes": 778,
+          "granules": 1,
+          "chain": [
+            58
+          ],
+          "sha256": "647d0e75ad818eea314655992dffe330a7db78cb33c80dda7f63ba3d8645b13f"
+        }
+      ]
+    }
+  ],
+  "acceptedBuild": {
+    "name": "CFSD512",
+    "omitConfig": true,
+    "status": "Physically accepted by Robert Emery on 2026-12-27 (operator-reported 8 PASS, 0 FAIL, 0 Other; initial ?MEM 22824, final 499; annotated tag cfsd512-261227.4-hw-accepted on 886d004a16aa74b72109b14563406eb7e6871451). The build identity had been authorized earlier the same day, which was not hardware acceptance. Technical acceptance is not licensing clearance or publication authorization.",
+    "checkpoint": "Final CFSD512 (hardware accepted): INFODRW2 (Codex commit fe36f5aa725ed6d8dbe607ef91fd3b477e3234d6, physically accepted 2026-12-27) plus Robert's verified FOG.HLP (565cf8cd...ea0b, record 70) and the final Loader acknowledgment (FOGLoader-261227.4); built on NOFMT (tag nofmt-261226.2-hw-accepted, physically accepted 2026-12-26)",
+    "homeSha256": "bacdc00990d145ec252141cc21880267c441fdac1b8e9c8439b94eb662b6baa7",
+    "previousCanonicalHomeSha256": "915a5430154061bbe3fa277d6a3cc62ad8285a1b0f9ad42a89ce834803b2842f",
+    "previousCanonicalNote": "The previous canonical build (commit ebd9d2d, INFODRW2 sources with the earlier HELP text and FOGLoader-261227.3). The final HOME differs from it only in FOG.BAS (lines 2 and 505) and FOG.HLP (record 70).",
+    "physicallyAcceptedImageSha256": "72bbfedd8b985276d62045c6028383777885ad78cfc95a30707d048a80959878",
+    "physicallyAcceptedImageNote": "Historical evidence: the physically accepted INFODRW2 image (2026-12-27) is VCCTEST/INFODRW2/INFODRW2.DSK (Codex patched FOG.BAS in place). The builder output differs from it in 606 bytes, all after the end of file in the last granule of FOG.BAS (g32) and DISKOPS.BAZ (g8), where the accepted image keeps residue of earlier versions and the builder output holds 0xFF. Every file payload, chain, directory entry and the FAT are identical.",
+    "utilitiesSha256": "a584441da302088322162976ff5707827ac1b369540db891055dbc0fcd36a10f",
+    "note": "CFSD512.DSK is the distributed HOME image name. The previous baseline (NOFMT, HOME af5cbf48e895c368ac70ac5c7c4e22ae8447990deda7d5b63e3cf1b8c2bf9c03, byte-identical to VCCTEST/NOFMT/NOFMT.DSK) is rebuilt by commit 92cb9cc. Only a build run under this name asserts these hashes. The expected identity advances only on Robert's authorization; hardware acceptance is recorded separately. Other candidate names are unconstrained."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "candidate": "INFODRW2",
+  "status": "Pending physical acceptance",
+  "baseline": {
+    "commit": "8119e0a589fc8d5c7468bf7e8da7cdb0344f0192",
+    "home": "VCCTEST/INFODRAW/INFODRAW.DSK",
+    "sha256": "730aeb1d8b7cfc99a527ef7cacc11e8e4cfd0bb965cef40e960d0b060a5cb7fa"
+  },
+  "acceptedAncestor": {
+    "commit": "bc296e3",
+    "tag": "nofmt-261226.2-hw-accepted",
+    "home": "VCCTEST/NOFMT/NOFMT.DSK",
+    "sha256": "af5cbf48e895c368ac70ac5c7c4e22ae8447990deda7d5b63e3cf1b8c2bf9c03"
+  },
+  "authorInput": {
+    "name": "CFSD512LDR.DSK",
+    "provenance": "Robert Emery, supplied privately",
+    "sha256": "ad1a7383f4dfa86a7ffb902d5329775aa8ef490d973209c833a5f70c52014853",
+    "file": "FOG.BAS",
+    "marker": "FOGLoader-261227.1",
+    "tokenizedBytes": 8499,
+    "payloadSha256": "f98f8f140bfe11efedc3176a0f3d334b186a8caaa6384de728df84451ec53e29",
+    "changedLinesAgainstNofmt": [
+      2,
+      58,
+      500,
+      505
+    ],
+    "note": "Only FOG.BAS taken from the supplied disk. Its FOG.CFG stays on the supplied disk."
+  },
+  "artifacts": {
+    "home": {
+      "file": "INFODRW2.DSK",
+      "sha256": "72bbfedd8b985276d62045c6028383777885ad78cfc95a30707d048a80959878",
+      "repeatSha256": "72bbfedd8b985276d62045c6028383777885ad78cfc95a30707d048a80959878",
+      "freeGranules": 4
+    },
+    "utilities": {
+      "file": "CFUTILS.DSK",
+      "sha256": "a584441da302088322162976ff5707827ac1b369540db891055dbc0fcd36a10f",
+      "identicalToInfodrawAndNofmt": true
+    }
+  },
+  "module": {
+    "file": "FOG.BAS",
+    "marker": "FOGLoader-261227.3",
+    "sourceSha256": "a5b728a62b5ac5f0c002df34f544bb2c29c2adb406791b77fdd3b592c96e8c65",
+    "payloadSha256": "d0453ade1c69dec885ae2b22d0a224214b328ba77877b74f0cfe830e5ca8cdd6",
+    "baselineTokenizedBytes": 8106,
+    "tokenizedBytes": 8105,
+    "delta": -1,
+    "installedBytes": 8108,
+    "granules": 4,
+    "unusedAllocation": 1108,
+    "changedTokenizedLines": [
+      2,
+      110
+    ]
+  },
+  "procedure": [
+    "Copy VCCTEST/INFODRAW/INFODRAW.DSK to VCCTEST/INFODRW2/INFODRW2.DSK.",
+    "decb copy -0 -b -t -r SRC512/FOG.BAS VCCTEST/INFODRW2/INFODRW2.DSK,FOG.BAS",
+    "Copy VCCTEST/INFODRAW/CFUTILS.DSK to the new candidate directory.",
+    "Compare both disk hashes and verify that FOG.BAS is the only changed payload."
+  ],
+  "vcc": {
+    "condition": "VCC 2.1.9.3, throttled RGB, SDC-DOS 1.75, same seeded Magic configuration for sequential timing runs",
+    "delayMs": {
+      "infodraw": 3496,
+      "infodrw2": 1918
+    },
+    "coldBootMs": {
+      "infodraw": 25091,
+      "infodrw2": 23573
+    },
+    "shortcuts": {
+      "f2": "chooser",
+      "rightClick": "chooser",
+      "space": "skip, second scripted tap accepted",
+      "leftClick": "skip"
+    }
+  }
+}

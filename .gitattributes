@@ -1,0 +1,2 @@
+# Preserve the exact bytes of every file (BASIC sources, fonts, text evidence). No line-ending conversion.
+* -text

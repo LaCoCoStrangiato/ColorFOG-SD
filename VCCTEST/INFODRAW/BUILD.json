@@ -1,0 +1,105 @@
+{
+  "candidate": "INFODRAW",
+  "status": "Pending physical acceptance",
+  "baseline": {
+    "commit": "bc296e3",
+    "tag": "nofmt-261226.2-hw-accepted",
+    "home": "VCCTEST/NOFMT/NOFMT.DSK",
+    "sha256": "af5cbf48e895c368ac70ac5c7c4e22ae8447990deda7d5b63e3cf1b8c2bf9c03"
+  },
+  "authorInput": {
+    "name": "CFSD512LDR.DSK",
+    "provenance": "Robert Emery, supplied privately",
+    "sha256": "ad1a7383f4dfa86a7ffb902d5329775aa8ef490d973209c833a5f70c52014853",
+    "file": "FOG.BAS",
+    "marker": "FOGLoader-261227.1",
+    "tokenizedBytes": 8499,
+    "payloadSha256": "f98f8f140bfe11efedc3176a0f3d334b186a8caaa6384de728df84451ec53e29",
+    "changedLinesAgainstNofmt": [
+      2,
+      58,
+      500,
+      505
+    ],
+    "note": "Only FOG.BAS taken from the supplied disk. Its FOG.CFG stays on the supplied disk."
+  },
+  "artifacts": {
+    "home": {
+      "file": "INFODRAW.DSK",
+      "sha256": "730aeb1d8b7cfc99a527ef7cacc11e8e4cfd0bb965cef40e960d0b060a5cb7fa",
+      "repeatSha256": "730aeb1d8b7cfc99a527ef7cacc11e8e4cfd0bb965cef40e960d0b060a5cb7fa",
+      "freeGranules": 4
+    },
+    "utilities": {
+      "file": "CFUTILS.DSK",
+      "sha256": "a584441da302088322162976ff5707827ac1b369540db891055dbc0fcd36a10f",
+      "identicalToNofmt": true
+    }
+  },
+  "unchanged": {
+    "resident": "FOG-261224.8",
+    "residentTokenizedBytes": 18046,
+    "native": [
+      "CFSDX.BIN",
+      "SDCGUI.BIN"
+    ],
+    "help": [
+      "HELP.BAZ",
+      "FOG.HLP"
+    ],
+    "note": "All HOME payloads other than FOG.BAS and DISKOPS.BAZ and their directory placement metadata were checked by file. The fresh HOME omits FOG.CFG."
+  },
+  "modules": [
+    {
+      "file": "FOG.BAS",
+      "marker": "FOGLoader-261227.2",
+      "sourceSha256": "d4d630f50ff8270af000b7b29f77fad4cc23b75aa74499733fa73508f9808af6",
+      "payloadSha256": "52b5ae0f2dfe8a91d6a2ef0ce8149b5f142e3f40dea14f20bb89e6c4e655c802",
+      "tokenizedBytes": 8106,
+      "delta": -359,
+      "installedBytes": 8109,
+      "granules": 4,
+      "unusedAllocation": 1107,
+      "changedTokenizedLines": [
+        2,
+        47,
+        58,
+        150,
+        151,
+        152,
+        153,
+        154,
+        500,
+        505
+      ]
+    },
+    {
+      "file": "DISKOPS.BAZ",
+      "marker": "DISKOPS-261227.1",
+      "sourceSha256": "fb1e20a84438f67bbaca6c3a484591f5d1e6b108bf6ece97a527a7b86f44b338",
+      "payloadSha256": "fbc5884f5420f1c0a5f058934a0a2452278852edbf0967cdba25a6d367868f3a",
+      "tokenizedBytes": 15719,
+      "delta": -251,
+      "installedBytes": 15722,
+      "granules": 7,
+      "unusedAllocation": 406,
+      "changedTokenizedLines": [
+        2,
+        88,
+        710,
+        711,
+        714,
+        715,
+        717,
+        718
+      ]
+    }
+  ],
+  "procedure": [
+    "Copy the accepted VCCTEST/NOFMT/NOFMT.DSK to a new VCCTEST/INFODRAW/INFODRAW.DSK.",
+    "decb copy -0 -b -t -r SRC512/FOG.BAS VCCTEST/INFODRAW/INFODRAW.DSK,FOG.BAS",
+    "decb copy -0 -b -t -r SRC512/DISKOPS.BAZ VCCTEST/INFODRAW/INFODRAW.DSK,DISKOPS.BAZ",
+    "Copy VCCTEST/NOFMT/CFUTILS.DSK to the candidate directory without changing its contents.",
+    "Compare both disk hashes and verify the payload diff using SRC512/diskcheck.cjs."
+  ]
+}

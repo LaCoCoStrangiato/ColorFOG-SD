@@ -1,0 +1,34 @@
+CFSDX.BIN    only CFSDX 6340
+COCO3.FNT    identical 778 778  dc503de7074a
+ERRCODE.DAT  identical 1122 1122  b72a7927d9f5
+FDRV.SWP     identical 16 16  d1cf98416941
+FOG.BAS      DIFF 8228 8230  78c78570c6cd
+FOG.BAZ      DIFF 17781 17781  22ec23ad780b
+FOG.CFG      identical 704 704  93fea9d082bf
+FOG.DAT      identical 2051 2051  fddeaf92ccc5
+FOG.FNT      identical 778 778  647d0e75ad81
+FOG.HLP      identical 6882 6882  9c8b0b234ffb
+FOG.SWP      identical 1152 1152  64f84984e41f
+FOG.USR      identical 208 208  cd8180e7dc61
+FOGOPS.BAZ   identical 8251 8251  43e787e8e3e0
+FSET.SWP     identical 320 320  946b23d61133
+GROUP.BAZ    identical 8002 8002  ebbbf01b1b33
+HELP.BAZ     identical 2121 2121  00ca3d206a81
+HIR.FNT      identical 1034 1034  fc0c5a2af285
+IBM.FNT      identical 778 778  56b3050923a2
+INFO.BAZ     identical 4545 4545  49aa0e07b43b
+KAT.FNT      identical 1034 1034  c1888c8c2d2b
+LAUNCH.BIN   identical 603 603  26e78aaf736a
+LOTUS.PM4    identical 4618 4618  4f017b330faa
+PAL.BIN      identical 78 78  f53a6d4618af
+SDCGUI.BIN   identical 5594 5594  0fd3e31f0002
+SDCX.BIN     only MEMLEAN 6340
+SETUP.BAZ    identical 18845 18845  f8a49a702054
+THEME.BAZ    identical 8283 8283  ccff38d1c626
+SDCX vs CFSDX payload equal true e6f503c5433068ae280fa9bce7e3b9cfa8ff64a3ae7f6ebf0d7b7a624ac62e69 e6f503c5433068ae280fa9bce7e3b9cfa8ff64a3ae7f6ebf0d7b7a624ac62e69 type 2 2 ascii 0 0 gran 3 3
+free 6 13824 6 13824
+FOG.BAS 8228 8230 first diffs [
+     2,   66,   67,
+    69, 4565, 4578,
+  4579, 4580
+] 3454

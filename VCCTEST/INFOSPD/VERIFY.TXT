@@ -1,0 +1,64 @@
+Color FOG INFO83 + SPDPASS integration
+
+Image: VCCTEST/INFOSPD/INFOSPD.DSK
+SHA-256: 0f4981a3f513f9c5fb6668df1f457d9641be4730b9c80a21f8b05a89e59ae687
+Base: VCCTEST/IFOG5/INFO83.DSK
+Donor: VCCTEST/SPDPASS/SPDPASS.DSK
+
+GROUP.BAZ was copied as raw tokenized BASIC from SPDPASS and matches
+the donor byte-for-byte. Its tokenized size is 7,987 bytes, compared
+with 8,131 on INFO83. The same four granules remain allocated. The
+other 26 installed payloads and directory entries match INFO83.
+Directory order and the two free granules are unchanged.
+
+SRC contains the nine installed BASIC modules. Eight were exported
+from INFO83. GROUP.BAZ is the original SPDPASS source, checked against
+every numbered line in the installed file. No build markers were
+incremented. VERIFY.json records input, output, payload and source hashes.
+
+VCC 2.1.9.3, 512K/6809, SDC-DOS 1.75, HOME 0, physical drive 2.
+The ISINFO fixture passed ordinary BASIC and .FOG INFO, both duplicate
+BASIC aliases with distinct saved paths, a BIN alias, a later-page
+53-character path, and a legacy alias. Each return restored the exact
+page, selected ordinal, drive and active button. The alias round trips
+left HOME byte-identical. Framebuffer checks passed for all seven
+cases, including the Y=83 divider, borders, and exit/return banners.
+
+Warmed drive-switch guard (ISOPS candidate and ISGUARD INFO83 control):
+Both traced live S=$731D and S minus ARYEND=$0101 (257 bytes) at
+the comparison against $0100 (256 bytes), a one-byte margin. Both
+completed the warmed HOME 0 -> physical 2 switch and the return to
+HOME. The next switch to SD drive 1 stopped in BASIC line 999 with
+Error 224 reported from FOG line 174, ML mode 6. This occurred before
+any collection opened and reproduced on unchanged INFO83. The fault
+and live trace are saved in each case directory. The merge introduces
+no difference in that test, but repeated drive switching did not pass.
+
+The fresh ISFUNC session opened the 22- and 72-entry synthetic groups
+in 14.406 and 23.595 seconds to input-ready. Directory listing records
+and FOG.SWP payloads, all 144 ordinal-table bytes, source-origin
+metadata, first-ready framebuffers and palette shadows exactly match
+the archived CLEAN2 and SPDPASS runs on the same fixtures. The 72-entry
+group paged to ordinal 28 and Up restored the original drive.
+Sampled resident FOG workspace minima during paint were 431 and 424
+bytes, with a raw string-gap minimum of 3 bytes in both opens. Those
+samples are distinct from the live guard measurement above.
+
+Copy of the second duplicate alias matched image B byte-for-byte and
+differed from image A. Both same-name BASIC aliases ran their distinct
+programs and returned to the original collection. Ctrl+Enter ran the
+protected BIN from the alternate SD slot. The launcher rejected the
+truncated BIN and returned to the original collection.
+
+Functional regression checks passed. The repeated-drive Error 224 in both
+the candidate and INFO83 deferred acceptance at the time of this VCC run.
+CLEAN2, INFO83, SPDPASS and maintained sources matched their recorded
+hashes during integration. ARCADE.FOG was neither used in VCC nor
+included in the candidate.
+
+Hardware acceptance, November 27, 2026: The author reported successful
+repeated SDC, Gotek, and physical floppy switching without Error 224.
+INFO, selection restoration, collection navigation, HELP, and collection
+execution passed within existing application compatibility limits.
+The accepted image was promoted byte-for-byte. See PROMOTION.json and
+docs/BASE512.TXT. The VCC trace and 257-byte clearance remain as recorded.

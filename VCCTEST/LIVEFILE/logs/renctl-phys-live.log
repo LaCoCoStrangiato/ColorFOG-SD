@@ -1,0 +1,9 @@
+reference DIR entries: 35
+START HD=1 source=phys button=4 part=renctl live=35
+step=to-source PASS HD=1 DR=3 DN=4 Def=3 Lit=4 Files=D03.TXT|D04.TXT|D06.TXT
+lf renctl D17.TXT at window position 6
+lf renctl after: F=6 names5-7=[D08.TXT,D17.TXT,D18.TXT]
+SUMMARY failures=0
+lf disk renamed D17.TXT -> R17.TXT in source image: FAIL
+lf disk source image has 15 killed directory entries (original fixture 15 plus operations)
+DISKCHECK failures=1

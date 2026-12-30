@@ -1,0 +1,39 @@
+POLISH hardware candidate
+
+Isolated source branch candidate/polish at 685f1574fade9c19a16ee4e909646d59ab31e2dd.
+LINKFIX 4641a1e is the seed. The rebuilt disk matched the final VCC image
+byte for byte. The accepted LINKFIX images and private eager-path prototype
+were preserved. Hardware acceptance and promotion are pending.
+
+Stages A and C were verified independently before the integrated collection
+build. VCC checked folder and empty-space right-click, SD image INFO, pending
+cancellation, and picture return. Keyboard checks covered same-page movement
+and page boundaries in both browsers. The SD change leaves file size visible
+and preserves the shared bevel. Same-page SD image moves took 0.72–0.97 seconds
+in the Stage C fixture, compared with 0.82–1.08 seconds before the change.
+Mounted same-page moves took 0.37–0.41 seconds compared with 0.33–0.34 seconds.
+
+The final build passed both SD HOME slot assignments. The 72-entry HOME 0
+collection opened in 26.47 seconds. Font Install took 2.44 seconds on the
+first run and 2.66 seconds on repeat. A development build opened 24 and
+48 entries in 15.02 and 20.24 seconds. The final HOME 1 test loaded the
+distinct font from the alternate image in 2.33 seconds and kept that image
+mounted and enabled. PM3, PM4, and MAX entry took 1.39–1.67 seconds and
+return took 0.48–0.79 seconds. Selection and scroll values were retained.
+All 30,720 GUI framebuffer bytes matched before and after picture viewing.
+Missing-image and missing-PM4 tests reported Error 26 and recovered to the
+collection. Non-HOME source collections retain their existing protected
+FOGOPS path. Default still runs in FOGOPS.
+
+The final sampled HGP-entry stack clearance was at least 286 bytes in the
+captured operation and recovery snapshots. The earlier scrolled collection
+test recorded 310 bytes inside the native resolver. These observations use
+different measurement points. BASIC memory ceilings and stack guards are
+unchanged. The generated native links and integrity checks passed. HGP1
+occupies 4,606 of 4,608 bytes. Resident FOG occupies 18,209 tokenized bytes,
+72 more than LINKFIX. FOGOPS occupies 7,973 bytes, a reduction of 369.
+
+VCC data is under VCCTEST/HR9FINAL in POLAQA, POLABDR, POLCQA, POLBMQA,
+POLFIN0, and POLFIN1. BUILD.json identifies the candidate disk and its
+utilities companion by SHA-256. Stage D and the Stage E investigation are
+separate from this candidate.

@@ -1,0 +1,107 @@
+== HOME CFSD512.DSK 161280 bytes SHA-256 bacdc00990d145ec252141cc21880267c441fdac1b8e9c8439b94eb662b6baa7
+   files 22, free granules 4 [1,4,6,7]
+   FOG.BAS     t0B    8117 B   4g  chain [35,34,33,32]            ba5a2bb47ed1d34c FOGLoader-261227.4
+   FOG.BAZ     t0B   18049 B   8g  chain [48,49,50,57,62,63,64,31] 0dadd08641122cb5 FOG-261224.8
+   SETUP.BAZ   t0B   16120 B   7g  chain [36,37,38,39,40,41,42]   4d3c299aebafdd10 SETUP-261225.2
+   THEME.BAZ   t0B    9982 B   5g  chain [43,30,29,28,27]         90f49e5f13b0186c THEME-261225.2
+   GROUP.BAZ   t0B    8002 B   4g  chain [44,24,21,20]            ebbbf01b1b33673e GROUP-261201.1
+   FOGOPS.BAZ  t0B    8485 B   4g  chain [45,46,23,19]            3638ceee5b403337 FOGOPS-261223.3
+   HELP.BAZ    t0B    2121 B   1g  chain [47]                     00ca3d206a81adf4 HELP-261209.1
+   CFSDX.BIN   t2B    6340 B   3g  chain [54,55,56]               e6f503c5433068ae 
+   FOG.DAT     t1A    2051 B   1g  chain [17]                     fddeaf92ccc584b6 
+   FONTS.FOG   t1A     256 B   1g  chain [51]                     4bd3621e02bdf1e9 
+   FOG.HLP     t1A    6512 B   3g  chain [65,66,67]               565cf8cd9b25a6c2 
+   DISKOPS.BAZ t0B   15722 B   7g  chain [52,61,14,12,11,10,8]    fbc5884f5420f1c0 DISKOPS-261227.1
+   ERRCODE.DAT t1A    1122 B   1g  chain [53]                     b72a7927d9f5eabf 
+   PAL.BIN     t2B      78 B   1g  chain [13]                     f53a6d4618afa294 
+   LAUNCH.BIN  t2B     603 B   1g  chain [0]                      26e78aaf736a82a7 
+   SDCGUI.BIN  t2B    5594 B   3g  chain [22,18,16]               0fd3e31f0002057d 
+   INFO.BAZ    t0B    5161 B   3g  chain [26,25,15]               7259aa59c37be0d9 INFO-261224.1
+   FOG.SWP     t1A    1152 B   1g  chain [9]                      64f84984e41f80fa 
+   FDRV.SWP    t1A      16 B   1g  chain [58]                     d1cf984169418542 
+   FSET.SWP    t1A     320 B   1g  chain [59]                     946b23d611330094 
+   FOG.FNT     t2B     778 B   1g  chain [60]                     56b3050923a28098 
+   LOTUS.PM4   t2B    4618 B   3g  chain [5,2,3]                  4f017b330faa4057 
+== UTILITIES CFUTILS.DSK 161280 bytes SHA-256 a584441da302088322162976ff5707827ac1b369540db891055dbc0fcd36a10f
+   files 13, free granules 44 [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,59,60,61,62,63,64,65,66,67]
+   UTIL.BAS    t0B   11211 B   5g  chain [35,36,37,38,39]         705da10241e87fe4 UTIL-261222.2
+   FOGDAT.BAS  t0B     198 B   1g  chain [40]                     f0b343a48f58cd4b FOGDAT-261124.3
+   ERRCODE.BAS t0B     200 B   1g  chain [41]                     1440a5ceb527acd4 ERRCODE-261124.3
+   FOGHELP.BAS t0B    4965 B   3g  chain [42,43,44]               845b48a592d0faef FOGHELP-261130.1
+   FHEDIT.BAZ  t0B   12187 B   6g  chain [45,46,47,48,49,50]      f0027cb75f01e897 FHEDIT-261225.2
+   COCO3.FNT   t2B     778 B   1g  chain [51]                     dc503de7074afaff 
+   DIGITAL.FNT t2B     778 B   1g  chain [52]                     7b6c2ac7c215dd8a 
+   HIR.FNT     t2B    1034 B   1g  chain [53]                     fc0c5a2af28592ca 
+   IBM.FNT     t2B     778 B   1g  chain [54]                     56b3050923a28098 
+   ITALICS.FNT t2B     778 B   1g  chain [55]                     f42f9f1fcec2f707 
+   KAT.FNT     t2B    1034 B   1g  chain [56]                     c1888c8c2d2b99c4 
+   NEWAVE.FNT  t2B    1034 B   1g  chain [57]                     2cacd06dc58aff41 
+   STYLE.FNT   t2B     778 B   1g  chain [58]                     647d0e75ad818eea 
+== BLANK BLANK.DSK 161280 bytes SHA-256 f763549c1e6ab4ab433b3b0083c938b84b470fa75eacec093a5b438185528caa
+   files 0
+   free granules 68
+   HOME contains FOG.CFG: false
+   HOME contains FOG.USR: false
+   HOME contains TAPEXFER.BIN: false
+== PREVIOUS CANONICAL CFSD512.DSK 161280 bytes SHA-256 915a5430154061bbe3fa277d6a3cc62ad8285a1b0f9ad42a89ce834803b2842f
+   files 22, free granules 4 [1,4,6,7]
+   FOG.BAS     t0B    8108 B   4g  chain [35,34,33,32]            d0453ade1c69dec8 FOGLoader-261227.3
+   FOG.BAZ     t0B   18049 B   8g  chain [48,49,50,57,62,63,64,31] 0dadd08641122cb5 FOG-261224.8
+   SETUP.BAZ   t0B   16120 B   7g  chain [36,37,38,39,40,41,42]   4d3c299aebafdd10 SETUP-261225.2
+   THEME.BAZ   t0B    9982 B   5g  chain [43,30,29,28,27]         90f49e5f13b0186c THEME-261225.2
+   GROUP.BAZ   t0B    8002 B   4g  chain [44,24,21,20]            ebbbf01b1b33673e GROUP-261201.1
+   FOGOPS.BAZ  t0B    8485 B   4g  chain [45,46,23,19]            3638ceee5b403337 FOGOPS-261223.3
+   HELP.BAZ    t0B    2121 B   1g  chain [47]                     00ca3d206a81adf4 HELP-261209.1
+   CFSDX.BIN   t2B    6340 B   3g  chain [54,55,56]               e6f503c5433068ae 
+   FOG.DAT     t1A    2051 B   1g  chain [17]                     fddeaf92ccc584b6 
+   FONTS.FOG   t1A     256 B   1g  chain [51]                     4bd3621e02bdf1e9 
+   FOG.HLP     t1A    6512 B   3g  chain [65,66,67]               7e45242041930cd0 
+   DISKOPS.BAZ t0B   15722 B   7g  chain [52,61,14,12,11,10,8]    fbc5884f5420f1c0 DISKOPS-261227.1
+   ERRCODE.DAT t1A    1122 B   1g  chain [53]                     b72a7927d9f5eabf 
+   PAL.BIN     t2B      78 B   1g  chain [13]                     f53a6d4618afa294 
+   LAUNCH.BIN  t2B     603 B   1g  chain [0]                      26e78aaf736a82a7 
+   SDCGUI.BIN  t2B    5594 B   3g  chain [22,18,16]               0fd3e31f0002057d 
+   INFO.BAZ    t0B    5161 B   3g  chain [26,25,15]               7259aa59c37be0d9 INFO-261224.1
+   FOG.SWP     t1A    1152 B   1g  chain [9]                      64f84984e41f80fa 
+   FDRV.SWP    t1A      16 B   1g  chain [58]                     d1cf984169418542 
+   FSET.SWP    t1A     320 B   1g  chain [59]                     946b23d611330094 
+   FOG.FNT     t2B     778 B   1g  chain [60]                     56b3050923a28098 
+   LOTUS.PM4   t2B    4618 B   3g  chain [5,2,3]                  4f017b330faa4057 
+== Final CFSD512 against the previous canonical build (numbers read: final -> other image)
+   FOG.BAS: payload 8117->8108 markers FOGLoader-261227.4->FOGLoader-261227.3
+   FOG.HLP: payload 6512->6512 markers ->
+   20 of 22 files identical (payload, chain, type, flag); FAT identical; free granules identical
+   raw differing bytes 1689
+   FOG.BAS tokenized lines 110/110; changed lines: 2 (22->22 bytes), 505 (162->153 bytes); program bytes 8114->8105
+   FOG.HLP records 176/176; changed records: 70
+== ACCEPTED INFODRW2 INFODRW2.DSK 161280 bytes SHA-256 72bbfedd8b985276d62045c6028383777885ad78cfc95a30707d048a80959878
+   files 22, free granules 4 [1,4,6,7]
+   FOG.BAS     t0B    8108 B   4g  chain [35,34,33,32]            d0453ade1c69dec8 FOGLoader-261227.3
+   FOG.BAZ     t0B   18049 B   8g  chain [48,49,50,57,62,63,64,31] 0dadd08641122cb5 FOG-261224.8
+   SETUP.BAZ   t0B   16120 B   7g  chain [36,37,38,39,40,41,42]   4d3c299aebafdd10 SETUP-261225.2
+   THEME.BAZ   t0B    9982 B   5g  chain [43,30,29,28,27]         90f49e5f13b0186c THEME-261225.2
+   GROUP.BAZ   t0B    8002 B   4g  chain [44,24,21,20]            ebbbf01b1b33673e GROUP-261201.1
+   FOGOPS.BAZ  t0B    8485 B   4g  chain [45,46,23,19]            3638ceee5b403337 FOGOPS-261223.3
+   HELP.BAZ    t0B    2121 B   1g  chain [47]                     00ca3d206a81adf4 HELP-261209.1
+   CFSDX.BIN   t2B    6340 B   3g  chain [54,55,56]               e6f503c5433068ae 
+   FOG.DAT     t1A    2051 B   1g  chain [17]                     fddeaf92ccc584b6 
+   FONTS.FOG   t1A     256 B   1g  chain [51]                     4bd3621e02bdf1e9 
+   FOG.HLP     t1A    6512 B   3g  chain [65,66,67]               7e45242041930cd0 
+   DISKOPS.BAZ t0B   15722 B   7g  chain [52,61,14,12,11,10,8]    fbc5884f5420f1c0 DISKOPS-261227.1
+   ERRCODE.DAT t1A    1122 B   1g  chain [53]                     b72a7927d9f5eabf 
+   PAL.BIN     t2B      78 B   1g  chain [13]                     f53a6d4618afa294 
+   LAUNCH.BIN  t2B     603 B   1g  chain [0]                      26e78aaf736a82a7 
+   SDCGUI.BIN  t2B    5594 B   3g  chain [22,18,16]               0fd3e31f0002057d 
+   INFO.BAZ    t0B    5161 B   3g  chain [26,25,15]               7259aa59c37be0d9 INFO-261224.1
+   FOG.SWP     t1A    1152 B   1g  chain [9]                      64f84984e41f80fa 
+   FDRV.SWP    t1A      16 B   1g  chain [58]                     d1cf984169418542 
+   FSET.SWP    t1A     320 B   1g  chain [59]                     946b23d611330094 
+   FOG.FNT     t2B     778 B   1g  chain [60]                     56b3050923a28098 
+   LOTUS.PM4   t2B    4618 B   3g  chain [5,2,3]                  4f017b330faa4057 
+== Final CFSD512 against the physically accepted INFODRW2 image (historical evidence) (numbers read: final -> other image)
+   FOG.BAS: payload 8117->8108 markers FOGLoader-261227.4->FOGLoader-261227.3
+   FOG.HLP: payload 6512->6512 markers ->
+   20 of 22 files identical (payload, chain, type, flag); FAT identical; free granules identical
+   raw differing bytes 2286
+   FOG.BAS tokenized lines 110/110; changed lines: 2 (22->22 bytes), 505 (162->153 bytes); program bytes 8114->8105
+   FOG.HLP records 176/176; changed records: 70

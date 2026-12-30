@@ -1,0 +1,8 @@
+{
+  "seed": "../VCCTEST/HITINFO/HITINFO.DSK",
+  "imageSha256": "81b02834775344154558d9292adf0ac5830aa68233ee3f09a65da1acc155a704",
+  "utilities": {
+    "seed": "../VCCTEST/HITINFO/CFUTILS.DSK",
+    "imageSha256": "d8de9d8cd4b2a59e7a3995d36dc0af591d9c59976cf96b9293afff4477381092"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "seed": "../VCCTEST/DIETFIN/DIETFIN.DSK",
+  "imageSha256": "107d06820db00eb55c0140cbffe0d940b3bae521bb8ddaaab884f258a249ef7a",
+  "utilities": {
+    "seed": "../VCCTEST/DIETFIN/CFUTILS.DSK",
+    "imageSha256": "816b7749820efd933f4cbad70d112b202073d0f551d171cd5517fbdfbd57b6fe"
+  }
+}

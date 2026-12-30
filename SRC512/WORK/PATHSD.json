@@ -1,0 +1,8 @@
+{
+  "seed": "../VCCTEST/FONTFIN/FONTFIN.DSK",
+  "imageSha256": "da35cb9509e186b575980e40d3a9cd06d6217162b272d88485a057d23df1b77f",
+  "utilities": {
+    "seed": "../VCCTEST/FONTFIN/CFUTILS.DSK",
+    "imageSha256": "d8de9d8cd4b2a59e7a3995d36dc0af591d9c59976cf96b9293afff4477381092"
+  }
+}

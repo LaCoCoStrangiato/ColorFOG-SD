@@ -1,0 +1,12 @@
+x-after-click.bin      identical
+x-after-key1.bin       identical
+x-menu.bin             identical
+x-popup1.bin           identical
+x-popup2.bin           identical
+frames 5 differing 0 missing 0
+m-closed1.bin          identical
+m-closed2.bin          identical
+m-marked.bin           identical
+m-popup1.bin           identical
+m-popup2.bin           identical
+frames 5 differing 0 missing 0

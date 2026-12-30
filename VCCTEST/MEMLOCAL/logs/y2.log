@@ -1,0 +1,50 @@
+show=start HD=1 DR=1 DN=1 Def=1 Lit=1 Labels=[ 0][ 1][ 2][][ 3][] Files=FOG.BAS|FOG.BAZ|SETUP.BAZ line=135
+ym start-home: BX=6 BY=62 F=1 OF=0 FS=0 DR=1 FC=28 CX=161 CY=93 line=138 bevel=212 ptr=5 S=-1 T=[]
+ym names [FOG.BAS|FOG.BAZ|SETUP.BAZ|THEME.BAZ|GROUP.BAZ|FOGOPS.BAZ|HELP.BAZ|SDCX.BIN|FOG.DAT|FOG.CFG|FOG.HLP|FOG.USR|ERRCODE.DAT|PAL.BIN|LAUNCH.BIN|SDCGUI.BIN|INFO.BAZ|FOG.SWP|FDRV.SWP|FSET.SWP|COCO3.FNT|IBM.FNT|FOG.FNT|HIR.FNT]
+ym home r1c1 3:0 4:0 5:0 6:152 7:0 15:97
+ym home r1c2 3:0 4:0 5:0 6:0 7:0 15:162
+ym home r1c3 3:0 4:0 5:0 6:0 7:0 15:198
+ym home r2c1 3:0 4:0 5:0 6:0 7:0 15:204
+ym home r2c2 3:0 4:0 5:0 6:0 7:0 15:205
+ym home r2c3 3:0 4:0 5:0 6:0 7:0 15:226
+ym home r3c1 3:0 4:0 5:0 6:0 7:0 15:178
+ym home r3c2 3:0 4:0 5:0 6:0 7:164 15:9
+ym home r3c3 3:0 4:0 5:0 6:0 7:0 15:146
+ym home r4c1 3:0 4:0 5:0 6:0 7:0 15:145
+ym home r4c2 3:0 4:0 5:0 6:0 7:0 15:147
+ym home r4c3 3:0 4:0 5:0 6:0 7:0 15:149
+ym home r5c1 3:0 4:0 5:0 6:0 7:0 15:252
+ym home r5c2 3:0 4:0 5:0 6:0 7:144 15:0
+ym home r5c3 3:0 4:0 5:0 6:0 7:216 15:0
+ym home r6c1 3:0 4:0 5:0 6:0 7:216 15:0
+ym home r6c2 3:0 4:0 5:0 6:0 7:0 15:170
+ym home r6c3 3:0 4:0 5:0 6:0 7:0 15:149
+ym home r7c1 3:0 4:0 5:0 6:0 7:0 15:172
+ym home r7c2 3:0 4:0 5:0 6:0 7:0 15:168
+ym home r7c3 3:184 4:0 5:0 6:0 7:0 15:0
+ym home r8c1 3:142 4:0 5:0 6:0 7:0 15:0
+ym home r8c2 3:142 4:0 5:0 6:0 7:0 15:0
+ym home r8c3 3:140 4:0 5:0 6:0 7:0 15:0
+ym mark-1: BX=6 BY=62 F=1 OF=0 FS=1 DR=1 FC=28 CX=21 CY=69 line=132 bevel=212 ptr=4 S=-1 T=[1 file selected]
+ym mark-3: BX=214 BY=62 F=3 OF=0 FS=2 DR=1 FC=28 CX=226 CY=69 line=133 bevel=212 ptr=5 S=-1 T=[2 files selected]
+ym mark-14: BX=110 BY=126 F=14 OF=0 FS=3 DR=1 FC=28 CX=126 CY=132 line=135 bevel=212 ptr=5 S=-1 T=[3 files selected]
+ym mark-20: BX=110 BY=158 F=20 OF=0 FS=4 DR=1 FC=28 CX=126 CY=162 line=132 bevel=212 ptr=5 S=-1 T=[4 files selected]
+ym map page1-marked: OF=0 [Y.Y..........Y.....Y....]
+ym CHECK page 1: marks 1,3,14,20 yellow, nothing else PASS
+ym page2: BX=6 BY=142 F=28 OF=12 FS=4 DR=1 FC=28 CX=151 CY=183 line=135 bevel=212 ptr=4 S=-1 T=[]
+ym map page2: OF=12 [.Y.....Y........]
+ym CHECK item3 page 2 (OF=12): ordinals 14,20 shown yellow at cells 2 and 8; no other PASS
+ym mark-26: BX=110 BY=126 F=26 OF=12 FS=5 DR=1 FC=28 CX=126 CY=132 line=132 bevel=212 ptr=5 S=-1 T=[5 files selected]
+ym map page2-after-mark: OF=12 [.Y.....Y.....Y..]
+ym CHECK page 2: ordinal 26 marked yellow too (cell 14) PASS
+ym page1-again: BX=6 BY=62 F=1 OF=0 FS=5 DR=1 FC=28 CX=151 CY=183 line=132 bevel=212 ptr=4 S=-1 T=[]
+ym map page1-again: OF=0 [Y.Y..........Y.....Y....]
+ym CHECK item3 back on page 1: 1,3,14,20 yellow (26 not on this page) PASS
+powershell.exe : State timeout: 
+{"Line":770,"Size":17715,"HD":1,"DR":1,"DN":1,"DX":0,"DY":3,"HM":0,"F":1,"OF":0,"CX":151,"CY":183,"BX":6
+At <repo>\VCCTEST\YELMARK\harness\Run.ps1:9 char:1
++ & powershell.exe -NoProfile -File "$PSScriptRoot/RunVccSlow.ps1" -Exe ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (State timeout: ..."CY":183,"BX":6:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

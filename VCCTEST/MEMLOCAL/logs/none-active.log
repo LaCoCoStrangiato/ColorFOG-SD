@@ -1,0 +1,9 @@
+show=start HD=1 DR=1 DN=1 Def=1 Lit=1 Labels=[ 0][ 1][ 2][][ 3][] Files=FOG.BAS|FOG.BAZ|SETUP.BAZ line=135
+step=key4 PASS HD=1 DR=3 DN=4 Def=3 Lit=4 Files=PHYSA.TXT|PHYSB.TXT|PHYSC.TXT
+show=none-active HD=1 DR=1 DN=1 Def=1 Lit=1 Labels=[ 0][ 1][ 2][][][] Files=FOG.BAS|FOG.BAZ|SETUP.BAZ line=133
+check=none-active-home PASS DR=1 DN=1 LabelDN=1 Def=1 Lit=1
+invalid=key3-after-none PASS changed=[] pointerShades=3->3 bevelPixels=212->212 DN=1
+step=key2-after-none PASS HD=1 DR=2 DN=2 Def=2 Lit=2 Files=no disk||
+step=home-after-none PASS HD=1 DR=1 DN=1 Def=1 Lit=1 Files=FOG.BAS|FOG.BAZ|SETUP.BAZ
+step=key2-again PASS HD=1 DR=2 DN=2 Def=2 Lit=2 Files=no disk||
+SUMMARY failures=0

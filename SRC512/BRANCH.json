@@ -1,0 +1,283 @@
+{
+  "date": "2026-11-27",
+  "baseline": "INFOSPD",
+  "status": "Accepted on real CoCo 3; cumulative INFO83 and SPDPASS baseline",
+  "minimumRAM": 524288,
+  "branchImage": "CFSD512.DSK",
+  "imageSha256": "0f4981a3f513f9c5fb6668df1f457d9641be4730b9c80a21f8b05a89e59ae687",
+  "seed": "BASE/INFOSPD.DSK",
+  "backup": "backups/P51220261127-211046",
+  "candidate": "VCCTEST/INFOSPD/INFOSPD.DSK",
+  "candidateSha256": "0f4981a3f513f9c5fb6668df1f457d9641be4730b9c80a21f8b05a89e59ae687",
+  "archivalCandidate": "SRC512/BASE/INFOSPD.DSK",
+  "previousBaseline": {
+    "name": "CLEAN2",
+    "archive": "SRC512/BASE/CLEAN2.DSK",
+    "manifestSha256": "b1e3aa24991b90f490179365c247d51c9fe83cd7be4b01127dd0de0d37376c3e",
+    "priorRootSha256": "b1e3aa24991b90f490179365c247d51c9fe83cd7be4b01127dd0de0d37376c3e"
+  },
+  "baselineProgramBytes": 18064,
+  "tokenDirectory": "BASE/INFOSPD/TOK",
+  "resourceDirectory": "BASE/INFOSPD/RES",
+  "modules": {
+    "FOG.BAS": {
+      "bytes": 7967,
+      "sha256": "10ffa1581bcb6a62861e6fb2d843c45d180c462186e0e6bb212bf691f402aa46",
+      "type": 0,
+      "ascii": 0,
+      "granules": 4,
+      "imagePayloadSha256": "19b587bb7d0b6137a002a0b43db423b028155ee1c139b99224860157dd07ddb2",
+      "tokenizedBytes": 7964,
+      "tokenSha256": "19b587bb7d0b6137a002a0b43db423b028155ee1c139b99224860157dd07ddb2",
+      "marker": "2 '* FOGLoader-261124.1"
+    },
+    "FOG.BAZ": {
+      "bytes": 18067,
+      "sha256": "0e9bd66b53755b7d0205bacb04146e3d588d441a91119c45950093fcdb8a7000",
+      "type": 0,
+      "ascii": 0,
+      "granules": 8,
+      "imagePayloadSha256": "185ece1d05d288eb80bb1e707e016d2e2abed27c988687f62eedd06431db91cc",
+      "tokenizedBytes": 18064,
+      "tokenSha256": "185ece1d05d288eb80bb1e707e016d2e2abed27c988687f62eedd06431db91cc",
+      "marker": "2 '* FOG-261127.3"
+    },
+    "SETUP.BAZ": {
+      "bytes": 18140,
+      "sha256": "8c925f9eba0ec8d9f346faf14670e029ec79ef8793aef509ded61777b30efee3",
+      "type": 0,
+      "ascii": 0,
+      "granules": 8,
+      "imagePayloadSha256": "3fe9e2014c11b6a8c9c894b9a1637b3554e95ab3ae41aec8759a16001e4f6822",
+      "tokenizedBytes": 18137,
+      "tokenSha256": "3fe9e2014c11b6a8c9c894b9a1637b3554e95ab3ae41aec8759a16001e4f6822",
+      "marker": "2 '* SETUP-261127.1"
+    },
+    "THEME.BAZ": {
+      "bytes": 8005,
+      "sha256": "c9addd4e33125ca61c9db23e89293f7ed8e05877029f2630121ab546c6c684c7",
+      "type": 0,
+      "ascii": 0,
+      "granules": 4,
+      "imagePayloadSha256": "b0a78b411548a2cad5c8743c188854473709dbcd35e420845cba587bb11d56e7",
+      "tokenizedBytes": 8002,
+      "tokenSha256": "b0a78b411548a2cad5c8743c188854473709dbcd35e420845cba587bb11d56e7",
+      "marker": "2 '* THEME-261112.1"
+    },
+    "GROUP.BAZ": {
+      "bytes": 7990,
+      "sha256": "6a21d5dfb6d5549598618e474c8eab8b14728c2c2b90da8e4abe63800270e4fe",
+      "type": 0,
+      "ascii": 0,
+      "granules": 4,
+      "imagePayloadSha256": "16899464d64d1449b04e525d5bb4a6281729bcd09972153ba55764faecc88f78",
+      "tokenizedBytes": 7987,
+      "tokenSha256": "16899464d64d1449b04e525d5bb4a6281729bcd09972153ba55764faecc88f78",
+      "marker": "2 '* GROUP-261127.1"
+    },
+    "FOGOPS.BAZ": {
+      "bytes": 5788,
+      "sha256": "0a6958cdec5b77e7b625d9f0046d9d8eb191fb5abb89cf30af9a4335d13b7f2c",
+      "type": 0,
+      "ascii": 0,
+      "granules": 3,
+      "imagePayloadSha256": "a5d16497987a0f36577def081020dae82c30790e5dbe40ce1341865a4eba5b39",
+      "tokenizedBytes": 5785,
+      "tokenSha256": "a5d16497987a0f36577def081020dae82c30790e5dbe40ce1341865a4eba5b39",
+      "marker": "2 '* FOGOPS-261126.2"
+    },
+    "FHEDIT.BAZ": {
+      "bytes": 12123,
+      "sha256": "3e9e2e6d51e12e85341076c29b6ef58dd6cd74de5e345e4c8bb8359266c2c9c3",
+      "type": 0,
+      "ascii": 0,
+      "granules": 6,
+      "imagePayloadSha256": "7c78805ba36b9bd8b58083954cdb3e5628c438106b34a6986c2b0b93f8893029",
+      "tokenizedBytes": 12120,
+      "tokenSha256": "7c78805ba36b9bd8b58083954cdb3e5628c438106b34a6986c2b0b93f8893029",
+      "marker": "2 :'* FHEDIT-261121.2"
+    },
+    "HELP.BAZ": {
+      "bytes": 1741,
+      "sha256": "38e5d80496b7f4f4ceb1307fcb9ed0fa68dc5cf5a1bb93274246245cac4ad9be",
+      "type": 0,
+      "ascii": 0,
+      "granules": 1,
+      "imagePayloadSha256": "bbe4830560f9eb3ef3a7c1cdc8adfe158c342d8983582015f47ec422ef7b722c",
+      "tokenizedBytes": 1738,
+      "tokenSha256": "bbe4830560f9eb3ef3a7c1cdc8adfe158c342d8983582015f47ec422ef7b722c",
+      "marker": "2 '* HELP-261127.1"
+    },
+    "INFO.BAZ": {
+      "bytes": 3806,
+      "sha256": "77bf2a3567cee650638f738b0a8fa9921d6ccd66c322e3efc62ec7eb6655391b",
+      "type": 0,
+      "ascii": 0,
+      "granules": 2,
+      "imagePayloadSha256": "f12ddd153d40a5ec84f9a1a3a31716951bd3ce0a3869bd17100010cfe030c57c",
+      "tokenizedBytes": 3803,
+      "tokenSha256": "f12ddd153d40a5ec84f9a1a3a31716951bd3ce0a3869bd17100010cfe030c57c",
+      "marker": "2 '* INFO-261127.5"
+    }
+  },
+  "resources": {
+    "SDCX.BIN": {
+      "bytes": 6340,
+      "sha256": "0551a7d0bd171566dc6e226d0bdc95d6d27102e934ec8dff0f7fbbc8f9c71d3d",
+      "type": 2,
+      "ascii": 0,
+      "granules": 3
+    },
+    "FOG.DAT": {
+      "bytes": 2051,
+      "sha256": "fddeaf92ccc584b61205e5b46247a0906a2b5851c6c76b964f3fbbef7ee7b558",
+      "type": 1,
+      "ascii": 255,
+      "granules": 1
+    },
+    "FOG.CFG": {
+      "bytes": 704,
+      "sha256": "b4f6d23413fb03f34c67218b7a826f77f3d3aa685a17938eb3edee6d415d3ed6",
+      "type": 0,
+      "ascii": 255,
+      "granules": 1
+    },
+    "FOG.HLP": {
+      "bytes": 6142,
+      "sha256": "24f91d2cda8b943cd2dc6644feebcb6de5e43ed9f80455f63293e5ccc154d6b8",
+      "type": 1,
+      "ascii": 255,
+      "granules": 3
+    },
+    "FOG.USR": {
+      "bytes": 208,
+      "sha256": "cd8180e7dc6154462e30131d79f28ad6a0ebf4f4d37ece3ed2f4bf67539392f9",
+      "type": 1,
+      "ascii": 255,
+      "granules": 1
+    },
+    "ERRCODE.DAT": {
+      "bytes": 1122,
+      "sha256": "b72a7927d9f5eabf87c419dc6ec0ad3c03c7b8dc9d7ad1b286dc102ca2fb439f",
+      "type": 1,
+      "ascii": 255,
+      "granules": 1
+    },
+    "PAL.BIN": {
+      "bytes": 78,
+      "sha256": "f53a6d4618afa294af13093510fa587be31bf86b05e38179fa19e0076abd9390",
+      "type": 2,
+      "ascii": 0,
+      "granules": 1
+    },
+    "LAUNCH.BIN": {
+      "bytes": 603,
+      "sha256": "26e78aaf736a82a75c62622ba5a026744e63c2fde0b75589023b53f3a555ce3d",
+      "type": 2,
+      "ascii": 0,
+      "granules": 1
+    },
+    "SDCGUI.BIN": {
+      "bytes": 5647,
+      "sha256": "5bbe9972603dfc5a1c498bdf5e061125fae1e0fb27425f43338f3ec47ae41823",
+      "type": 2,
+      "ascii": 0,
+      "granules": 3
+    },
+    "FOG.SWP": {
+      "bytes": 1152,
+      "sha256": "64f84984e41f80fafec5b81607a3f39d753f13dbc7b98f4cb4d58ededcba380e",
+      "type": 1,
+      "ascii": 255,
+      "granules": 1
+    },
+    "FDRV.SWP": {
+      "bytes": 16,
+      "sha256": "d1cf984169418542c474606c39e898cc5ab1752221d1aab14bf56b4505257269",
+      "type": 1,
+      "ascii": 255,
+      "granules": 1
+    },
+    "FSET.SWP": {
+      "bytes": 320,
+      "sha256": "946b23d611330094f542b4b0cf17e240ca3578425c0f4a27ad1c04515ec31e67",
+      "type": 1,
+      "ascii": 255,
+      "granules": 1
+    },
+    "COCO3.FNT": {
+      "bytes": 778,
+      "sha256": "dc503de7074afaffa6d8ed238871349ea9e344b30fc9f1a387c0bc4bfdc66c68",
+      "type": 2,
+      "ascii": 0,
+      "granules": 1
+    },
+    "IBM.FNT": {
+      "bytes": 778,
+      "sha256": "56b3050923a28098acb10a63e8bcc609e4832600cfe2a5dd7c7dcfe69fd7f4ec",
+      "type": 2,
+      "ascii": 0,
+      "granules": 1
+    },
+    "STYLE.FNT": {
+      "bytes": 778,
+      "sha256": "647d0e75ad818eea314655992dffe330a7db78cb33c80dda7f63ba3d8645b13f",
+      "type": 2,
+      "ascii": 0,
+      "granules": 1
+    },
+    "HIR.FNT": {
+      "bytes": 1034,
+      "sha256": "fc0c5a2af28592ca70589971d4b4114b623d8aa9bbcf5d62b0c62d6f220c4ec0",
+      "type": 2,
+      "ascii": 0,
+      "granules": 1
+    },
+    "KAT.FNT": {
+      "bytes": 1034,
+      "sha256": "c1888c8c2d2b99c43b79dfce30cab090be78c9284df2e8fea589df8cfeca1470",
+      "type": 2,
+      "ascii": 0,
+      "granules": 1
+    },
+    "LOTUS.PM4": {
+      "bytes": 4618,
+      "sha256": "4f017b330faa4057ea1ab4007de2203a8bf8132ee8320a2b8727741702ee7911",
+      "type": 2,
+      "ascii": 0,
+      "granules": 3
+    }
+  },
+  "binaryProvenance": {
+    "SDCX.BIN": {
+      "verifiedPayload": "VCCTEST/GA261124/SDCX.BIN",
+      "recipe": "VCCTEST/GA261124/pack.cjs",
+      "sources": "VCCTEST/GA261124/ML"
+    },
+    "LAUNCH.BIN": {
+      "verifiedPayload": "VCCTEST/PL261126/LAUNCH.BIN",
+      "source": "VCCTEST/PL261126/LAUNCH.ASM"
+    },
+    "SDCGUI.BIN": {
+      "verifiedPayload": "SRC512/RES/SDCGUI.BIN"
+    }
+  },
+  "applicationBehaviorChangedDuringPromotion": false,
+  "removedFromImage": [],
+  "freeGranules": 2,
+  "freeBytes": 4608,
+  "hardwareAcceptance": {
+    "status": "Accepted by the author on real CoCo 3",
+    "passed": [
+      "Repeated SDC, Gotek and physical floppy drive switching without Error 224",
+      "INFO for ordinary files, .FOG files and collection aliases",
+      "Selection restoration, collection navigation and HELP",
+      "Collection execution with existing application-specific limits"
+    ],
+    "vcc": {
+      "liveStackClearanceBytes": 257,
+      "guardThresholdBytes": 256,
+      "repeatSwitch": "Error 224 at FOG line 174 on INFOSPD and unchanged INFO83; not reproduced on hardware"
+    }
+  }
+}

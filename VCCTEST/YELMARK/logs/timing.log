@@ -1,0 +1,89 @@
+== ym-y8-ctl.log ==
+exit=0
+ym start-home: BX=6 BY=62 F=1 OF=0 FS=0 DR=1 FC=28 CX=161 CY=93 line=132 bevel=212 ptr=5 S=-1 T=[]
+ym perf FS0 down1 busy=2425 (started=425 idle=2850)
+ym perf FS0 up1 busy=-1 (started=-1 idle=-1)
+ym perf FS0 down2 busy=2164 (started=370 idle=2534)
+ym perf FS0 up2 busy=2339 (started=351 idle=2690)
+ym perf FS0 down3 busy=2167 (started=325 idle=2492)
+ym perf FS0 up3 busy=2655 (started=332 idle=2987)
+ym perf mark1 busy=82 (started=157 idle=239)
+ym perf mark2 busy=86 (started=190 idle=276)
+ym perf mark3 busy=80 (started=182 idle=262)
+ym marked3: BX=214 BY=62 F=3 OF=0 FS=3 DR=1 FC=28 CX=151 CY=183 line=130 bevel=212 ptr=4 S=-1 T=[3 files selected]
+ym perf FS3 down1 busy=2174 (started=435 idle=2609)
+ym perf FS3 up1 busy=2327 (started=375 idle=2702)
+ym perf FS3 down2 busy=2413 (started=386 idle=2799)
+ym perf FS3 up2 busy=2413 (started=358 idle=2771)
+ym perf FS3 down3 busy=2086 (started=460 idle=2546)
+ym perf FS3 up3 busy=2339 (started=347 idle=2686)
+ym marked12: BX=214 BY=110 F=12 OF=0 FS=12 DR=1 FC=28 CX=151 CY=183 line=134 bevel=212 ptr=4 S=-1 T=[12 files selected]
+ym map marked12: OF=0 [........................]
+ym perf FS12 down1 busy=2092 (started=432 idle=2524)
+ym perf FS12 up1 busy=2333 (started=371 idle=2704)
+ym perf FS12 down2 busy=2336 (started=442 idle=2778)
+ym perf FS12 up2 busy=2246 (started=417 idle=2663)
+ym perf FS12 down3 busy=2169 (started=339 idle=2508)
+ym perf FS12 up3 busy=2251 (started=412 idle=2663)
+SUMMARY failures=0
+
+== ym-y8-yel.log ==
+exit=1
+ym start-home: BX=6 BY=62 F=1 OF=0 FS=0 DR=1 FC=28 CX=161 CY=93 line=130 bevel=212 ptr=5 S=-1 T=[]
+ym perf FS0 down1 busy=2329 (started=489 idle=2818)
+ym perf FS0 up1 busy=2328 (started=347 idle=2675)
+ym perf FS0 down2 busy=2165 (started=377 idle=2542)
+ym perf FS0 up2 busy=2325 (started=364 idle=2689)
+ym perf FS0 down3 busy=2409 (started=393 idle=2802)
+ym perf FS0 up3 busy=2254 (started=438 idle=2692)
+ym perf mark1 busy=673 (started=324 idle=997)
+ym perf mark2 busy=501 (started=416 idle=917)
+ym perf mark3 busy=3 (started=202 idle=205)
+ym marked3: BX=214 BY=62 F=3 OF=0 FS=3 DR=1 FC=28 CX=151 CY=183 line=135 bevel=212 ptr=4 S=-1 T=[3 files selected]
+ym perf FS3 down1 busy=2251 (started=390 idle=2641)
+ym perf FS3 up1 busy=2660 (started=427 idle=3087)
+ym perf FS3 down2 busy=2252 (started=467 idle=2719)
+ym perf FS3 up2 busy=2417 (started=394 idle=2811)
+ym perf FS3 down3 busy=2250 (started=314 idle=2564)
+ym perf FS3 up3 busy=2741 (started=324 idle=3065)
+ym marked12: BX=110 BY=110 F=11 OF=0 FS=11 DR=1 FC=28 CX=151 CY=183 line=132 bevel=212 ptr=4 S=-1 T=[11 files selected]
+ym map marked12: OF=0 [YYYYYYYYYYY.............]
+ym perf FS12 down1 busy=2581 (started=385 idle=2966)
+ym perf FS12 up1 busy=2830 (started=400 idle=3230)
+ym perf FS12 down2 busy=2832 (started=401 idle=3233)
+ym perf FS12 up2 busy=2762 (started=444 idle=3206)
+ym perf FS12 down3 busy=2583 (started=425 idle=3008)
+ym perf FS12 up3 busy=2746 (started=458 idle=3204)
+ym perf menu-Clear-FS12 busy=-1 (started=192 idle=-1)
+    + FullyQualifiedErrorId : NativeCommandError
+
+== keep-y9-fast.log ==
+show=start HD=1 DR=1 DN=1 Def=1 Lit=1 Labels=[ 0][ 1][ 2][][ 3][] Files=FOG.BAS|FOG.BAZ|SETUP.BAZ line=138
+ym start-home: BX=6 BY=62 F=1 OF=0 FS=0 DR=1 FC=28 CX=161 CY=93 line=135 bevel=212 ptr=5 S=-1 T=[]
+ym marked: BX=214 BY=110 F=12 OF=0 FS=12 DR=1 FC=28 CX=151 CY=183 line=135 bevel=212 ptr=4 S=-1 T=[12 files selected]
+
+== keep-y9-timed-yel.log ==
+show=start HD=1 DR=1 DN=1 Def=1 Lit=1 Labels=[ 0][ 1][ 2][][ 3][] Files=FOG.BAS|FOG.BAZ|SETUP.BAZ line=133
+ym start-home: BX=6 BY=62 F=1 OF=0 FS=0 DR=1 FC=28 CX=161 CY=93 line=130 bevel=212 ptr=5 S=-1 T=[]
+ym marked: BX=214 BY=62 F=3 OF=0 FS=3 DR=1 FC=28 CX=151 CY=183 line=134 bevel=212 ptr=4 S=-1 T=[3 files selected]
+ym map marked: OF=0 [YYY.....................]
+ym marked-count 3
+ym on-clear: BX=214 BY=62 F=3 OF=0 FS=3 DR=1 FC=28 CX=151 CY=183 line=525 bevel=0 ptr=1 S=9 T=[3 files selected]
+ym CHECK on Clear (S=9) PASS
+ym perf menu-Clear-FS3 started=101 idle=3257 busy=3156 dskchanges=3 dsk0=03011E0A dsk1=03011E0A
+ym after-clear: BX=214 BY=62 F=3 OF=0 FS=0 DR=1 FC=28 CX=151 CY=183 line=135 bevel=212 ptr=4 S=0 T=[]
+ym map after-clear: OF=0 [........................]
+ym CHECK Clear: FS=0, no highlight, selection and bevel preserved PASS
+SUMMARY failures=0
+
+== batch2.out ==
+== y9 fast YELMARK
+exit=124
+== y9 timed YELMARK
+exit=0
+ym CHECK on Clear (S=9) PASS
+ym perf menu-Clear-FS3 started=101 idle=3257 busy=3156 dskchanges=3 dsk0=03011E0A dsk1=03011E0A
+ym CHECK Clear: FS=0, no highlight, selection and bevel preserved PASS
+SUMMARY failures=0
+== y9 timed CLEARSEL
+

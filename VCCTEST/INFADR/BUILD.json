@@ -1,0 +1,74 @@
+{
+  "base": {
+    "path": "VCCTEST/DOGLEAN/DOGLEAN.DSK",
+    "commit": "b5325ea",
+    "tag": "doglean-261224.8-hw-accepted",
+    "sha256": "7181945730ce0bd46b1ee4df2ecd3178e7bc26c7fbceebf58e32d725ed08af0f",
+    "freeGranules": 4,
+    "info": {
+      "payloadSha256": "49aa0e07b43b2de8d89a570534dd246052ae0dd6b7a5909804c6c0eb54bcaf9d",
+      "tokenizedBytes": 4542,
+      "fileBytes": 4545,
+      "granules": 2
+    }
+  },
+  "candidate": {
+    "path": "VCCTEST/INFADR/INFADR.DSK",
+    "marker": "INFO-261224.1",
+    "sha256": "24183e7aadc936f409e2f101c6d3ebceccae1dcee2023e7d20edb97f50b9414c",
+    "freeGranules": 3,
+    "info": {
+      "payloadSha256": "7259aa59c37be0d95a2fa8f00d43377324dc196e5d5520de433706f132d17e20",
+      "tokenizedBytes": 5158,
+      "fileBytes": 5161,
+      "granules": 3
+    }
+  },
+  "companion": {
+    "path": "VCCTEST/DOGLEAN/CFUTILS.DSK",
+    "sha256": "725f898c379a41238e4eefe4bfbbe811d0e432457b6f855fa5c78d5a525f2d78",
+    "freeGranules": 44
+  },
+  "reproducibleBuilds": 2,
+  "changedPayloads": [
+    "INFO.BAZ"
+  ],
+  "changedLines": [
+    2,
+    11,
+    13,
+    14,
+    17,
+    20,
+    21,
+    22,
+    23,
+    50,
+    52,
+    65,
+    75,
+    111,
+    200,
+    210,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    340,
+    350,
+    351,
+    360,
+    366,
+    370,
+    371,
+    372,
+    373,
+    374
+  ],
+  "binFeatureBytes": 699,
+  "compactionSavings": 83
+}

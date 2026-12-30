@@ -1,0 +1,22 @@
+info start-HOME.DSK sha256=BACDC00990D145EC source=BACDC00990D145EC
+START part=first
+obs scroll stream length=587 changes=297 gaps=0
+chk scroll-complete PASS expected 548 characters found in the observed stream=True
+chk scroll-acknowledgment PASS final acknowledgment wording present in the observed stream
+chk scroll-rush PASS Rush tribute present
+obs splash-hash=AF4D7F1C1E3DED7C
+chk input-selected PASS Space at the joystick detection completed the selection
+obs interval observed ms=1610 from D=10 to D=76 (counter ends at 86); extrapolated full interval=2098 ms at 24.4 ms per poll
+chk interval-length PASS extrapolated 2098 ms for 86 polls (VCC, throttled, this harness)
+chk auto-setup PASS SETUP entered automatically with no FOG.CFG
+mem first-setup-idle line=130 program=16117 variables=413 arrays=608 FRETOP-ARYEND=3094 stringspace-used=2550
+chk setup-default-theme PASS theme=[Magic] P=0 MM=1 ND=0
+chk first-fog-ready PASS FOG ready size=18046 line=132 drive=1
+mem first-fog-idle line=136 program=18046 variables=469 arrays=749 FRETOP-ARYEND=518 stringspace-used=3000
+obs bank-2B-2D-hash=917F37C306E42CE0
+obs exit: line=999 stable-samples=4
+chk first-clean-exit PASS FOG exit path (line 999) reached and held; BASIC prompt follows
+mem first-final line=999 program=18046 variables=476 arrays=749 FRETOP-ARYEND=511 stringspace-used=3000
+chk first-final-mem-typed PASS PRINT MEM at the BASIC prompt printed 499
+SUMMARY failures=0
+exit=0 after=<repo>\.scratch\cfsd512-run\first-final/after.DSK

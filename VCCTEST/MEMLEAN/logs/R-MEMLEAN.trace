@@ -1,0 +1,17 @@
+ml t start HD=1 DR=1 DN=1 Def=1 Lit=1 F=1 OF=0 FC=26 FS=0 HM=0 CX=161 CY=93 BX=6 BY=62 B=[ 0| 1| 2|| 3||Utl|| /| ^|] Files=FOG.BAS|FOG.BAZ|SETUP.BAZ frame=A4C71C76EEB5360A
+ml t r-assigned-2 HD=1 DR=2 DN=4 Def=2 Lit=4 F=1 OF=0 FC=35 FS=0 HM=0 CX=141 CY=18 BX=6 BY=62 B=[ 0| 1| 3|| 2||Utl|| /| ^|] Files=D03.TXT|D04.TXT|D06.TXT frame=9C048A0017C174A8
+ml t r-home HD=1 DR=1 DN=1 Def=1 Lit=1 F=1 OF=0 FC=26 FS=0 HM=0 CX=141 CY=18 BX=6 BY=62 B=[ 0| 1| 3|| 2||Utl|| /| ^|] Files=FOG.BAS|FOG.BAZ|SETUP.BAZ frame=759BC401CB62C14B
+ml B6-label-is-Utl PASS B(6)=[Utl]
+ml t utl-click HD=1 DR=0 DN=0 Def=0 Lit=0 F=1 OF=0 FC=5 FS=0 HM=0 CX=166 CY=18 BX=6 BY=62 B=[ 0| 1| 3|| 2||Utl|| /| ^|] Files=UTIL.BAS|FOGDAT.BAS|ERRCODE.BAS frame=1B3F7567CD9872D5
+ml utl-destination PASS DR=0 DN=0 rec[0]=[/FOG/CFUTILS.DSK] Files=UTIL.BAS|FOGDAT.BAS|ERRCODE.BAS
+ml t home-after-utl HD=1 DR=1 DN=1 Def=1 Lit=1 F=1 OF=0 FC=26 FS=0 HM=0 CX=166 CY=18 BX=6 BY=62 B=[ 0| 1| 3|| 2||Utl|| /| ^|] Files=FOG.BAS|FOG.BAZ|SETUP.BAZ frame=98393C995D4C3134
+ml info-return-restores-selection PASS before F=1 OF=0 DR=1 DN=1 / after F=1 OF=0 DR=1 DN=1 labels= 0| 1| 2|| 3||Utl|| /| ^|
+ml t after-info HD=1 DR=1 DN=1 Def=1 Lit=1 F=1 OF=0 FC=26 FS=0 HM=0 CX=166 CY=18 BX=6 BY=62 B=[ 0| 1| 2|| 3||Utl|| /| ^|] Files=FOG.BAS|FOG.BAZ|SETUP.BAZ frame=47FE2BEB3BC3D5B3
+ml t help-flash region=8838CBBE1DACE45B
+ml t after-help HD=1 DR=1 DN=1 Def=1 Lit=1 F=1 OF=0 FC=26 FS=0 HM=0 CX=241 CY=12 BX=6 BY=62 B=[ 0| 1| 2|| 3||Utl|| /| ^|] Files=FOG.BAS|FOG.BAZ|SETUP.BAZ frame=644909FF1202CC61
+ml t exit-dialog region=9DA5000F1DC9FDFF popup=DBBBB20FD3DF7551
+ml t after-exit-no HD=1 DR=1 DN=1 Def=1 Lit=1 F=1 OF=0 FC=26 FS=0 HM=0 CX=301 CY=12 BX=6 BY=62 B=[ 0| 1| 2|| 3||Utl|| /| ^|] Files=FOG.BAS|FOG.BAZ|SETUP.BAZ frame=F22C04E67A939664
+ml t setup-flash region=CF2A2F87CB39BC88
+ml in-setup program=18842 line=132
+ml t after-setup HD=1 DR=1 DN=1 Def=1 Lit=1 F=1 OF=0 FC=26 FS=0 HM=0 CX=301 CY=12 BX=6 BY=62 B=[ 0| 1| 2|| 3||Utl|| /| ^|] Files=FOG.BAS|FOG.BAZ|SETUP.BAZ frame=FEC9604CAE354D9F
+ml utl-after-setup PASS Utilities label and mount were checked before the SETUP round trip

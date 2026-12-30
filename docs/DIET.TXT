@@ -1,0 +1,151 @@
+Color FOG SD 512K resident memory candidate, 2026-11-30
+
+This is the archived DIET pair. The current --diet switch verifies both
+images. See DIETBG.TXT for the subsequent rendering candidate.
+INFOSPD remains the accepted baseline.
+Mount HOME and Utilities on opposite logical drives in the 0/1 pair.
+
+  VCCTEST/DIET/DIET.DSK        26 files, 8 free granules (18,432 bytes)
+  SHA-256 0b56a92514174961c71eb23b7e0489067c3a5c111468e950eefd35e07a33d87e
+  VCCTEST/DIET/CFUTILS.DSK      5 files, 52 free granules (119,808 bytes)
+  SHA-256 f08203dbd7e44fcc094e67dab2536c6d19587c97aebc6507686d51fb3e989e31
+
+RECON has the same free-granule counts. BUILD.json has per-file hashes.
+FOG.HLP and the FOGHELP.BAS 261130.1 generator match RECON byte for byte.
+The authoritative HOME Help payload remains 6,882 bytes, SHA-256
+9c8b0b234ffbbc41ee00a0d44cc29213f3da578867599e81d76037f432cac5c2.
+
+Source and removed-code inventory
+----------------------------------
+FOG.BAZ no longer constructs the Help or INFO frame or prints the old
+INFO underline glyphs. It latches Ctrl before removing the cursor, reports
+the destination, and uses the existing HOME and return packets. FOG's
+ordinary Help restores the prior active drive and selection packet.
+The font Default path uses a native-source packet for FOGOPS. Routine
+directory tracing and the stopwatch used only by that trace were removed.
+The drive-button redraw no longer constructs an intermediate string.
+FOG.DAT's unused empty slot 10 and locally supplied type labels at slot
+13 are read without retaining a second copy of their disk strings.
+
+HELP.BAZ and INFO.BAZ construct their own frames. Help's divider is at
+y=78, with the heading on text row 8 and ten body records on rows 10-19.
+The heading is the first word of the topic's first record and stays
+constant across pages. The first record also displays in the body.
+FHEDIT uses the same frame, divider and body coordinates for drawing,
+hit testing, cursor and edit highlighting. Its toolbar remains available.
+SETUP and THEME retain ordinary inline Help with the same body layout.
+Their Ctrl handoffs use Utilities and occur before pane construction.
+THEME polls BREAK and Ctrl+C directly in its Help input loop.
+
+The HOME seed's STYLE.FNT directory entry is renamed FOG.FNT without
+changing the payload. The Loader reads it during cold initialization and
+retains the live font during warm handoffs. SETUP's font picker, filename
+editor and loads were removed. The old filename slots in the CFG record
+and THEME handoff retain their offsets as padding. The other CFG fields
+keep the same format and validation. UTIL.BAS loads HOME FOG.FNT for
+standalone initialization without the FOG signature and reuses the live
+font when that signature is present. Intentional PAL, program and picture
+loads were retained.
+
+FOG's native FNT menu offers Install for the session and Default for
+HOME. FOGOPS reads and installs the selected native font, stages a copy
+on HOME, then renames it into place. The old default is preserved until
+staging succeeds. The second rename has a rollback to the old filename.
+A same-drive selection of FOG.FNT only installs it. The native source
+drive is passed separately from HOME and FOG is loaded from HOME on
+return. COPY requires an unused destination. Interrupted replacements
+can leave FOGNEW.TMP or FOGOLD.TMP and may need manual recovery.
+The native handoff tag is 70 at Q=$699BF, with source drive at Q+1 and
+the padded name at Q+5 through Q+16. A collection resolver must supply
+the mounted native source before dispatching that operation.
+
+The audit retained banked selection ordinals, the cached directory records,
+the native presentation arrays and FOG's recovery entry points. A packed
+metadata experiment caused error 229 in VCC. GUIBIND.ASM validates and
+writes the F$ and FA(24,2) arrays, including the 384-byte FA allocation.
+DIET retains that ABI and both installed machine-language packages.
+The BASIC string reservations, native stack guard, CASBUF signature
+and required JOYSTK(0) polling are preserved. Archived MOD and old SDC
+experiments are outside the installed candidate.
+
+Tokenized BASIC bytes, excluding the three-byte disk header
+----------------------------------------------------------
+Module          RECON    DIET   Delta
+FOG.BAS          7964    7906     -58
+FOG.BAZ         18205   18002    -203
+SETUP.BAZ       18239   17245    -994
+THEME.BAZ        8083    8134     +51
+GROUP.BAZ        7987    7987       0
+FOGOPS.BAZ       5785    6310    +525
+HELP.BAZ         1707    1786     +79
+INFO.BAZ         3775    3788     +13
+UTIL.BAS        10695   10669     -26
+FOGDAT.BAS        195     195       0
+ERRCODE.BAS       197     197       0
+FOGHELP.BAS      4962    4962       0
+FHEDIT.BAZ      12151   12072     -79
+
+Memory and root verification
+----------------------------
+VCC 2.1.9.3, 512K/6809 and SDC-DOS 1.75. Matched disposable HOME and
+Utilities copies, with HOME on 0. In the FOG input loop after opening
+root, both builds used 483 bytes of scalars and 749 bytes of arrays.
+The BASIC arena gap (FRETOP minus ARYEND) was 345 bytes on RECON and
+548 on DIET. Unused string heap was 281 and 280 bytes respectively.
+Both reserve 3,000 bytes for strings. These pointer gaps differ from
+BASIC MEM and from the live native CPU stack.
+
+The CPU trace sampled S=$732F at the native guard. Cold clicks passed
+with 321 bytes of clearance on RECON and 524 on DIET. After warming the
+file menu and Ctrl+clicking ordinals 3 then 2, RECON reproduced error
+224 at line 174 with 203 bytes at the guard. DIET passed that sequence
+with 406 bytes against the same 256-byte threshold. These are the
+minimums of the sampled root entries, rather than continuous minima.
+In the pre-click warmed BASIC snapshots, both used 539 scalar bytes and
+811 array bytes. The arena gap was 227 and 430 bytes respectively, and
+unused string heap was 568 and 331 bytes. See VCCTEST/DIET/ROOTTRACE.TXT.
+
+On hardware, the author observed error 224 at line 174 with ?MEM=236
+after the error. The VCC reproduction reached the same fault after
+warming the application. DIET also opened root after switching away from
+the physical-drive view, with a 527-byte arena gap after that entry.
+Matched cold-root mouse-harness runs took 4.94 s and 5.04 s including
+synthetic input delays. They establish no isolated runtime speedup.
+
+Additional VCC checks
+---------------------
+- SD folder entry, parent, GUI image mounting, and opening a two-link
+  collection from a freshly mounted disk passed. INFO returned to the
+  mounted source drive. Physical drive 2 was selected and its empty/no
+  disk path exercised. A populated physical read still needs coverage.
+- Install matched the selected glyph bytes. The session font survived
+  entry to SETUP and return to FOG. Default from a mounted image copied
+  the exact font bytes to HOME, installed them, and retained the active
+  drive on return. A cold restart and standalone UTIL both loaded the
+  saved HOME font. Selecting HOME's FOG.FNT itself passed.
+- FOG ordinary Help returned to its prior active drive. SETUP ordinary
+  Help returned inline. Ctrl+Help launched FHEDIT from all three callers
+  and used their correct contexts. FHEDIT editing, saving, discarding
+  and return were exercised on disposable copies. A saved edit changed
+  only record 68 and retained the 186-record structure.
+- SETUP saved and reloaded a monitor change. CFG records 3, 4 and 5
+  remained byte-identical, and the obsolete filename field became padding.
+
+Hardware acceptance and roadmap
+-------------------------------
+1. Start from a true cold reset and click / from HOME and after browsing
+   both SDC drives. Repeat after 24 selections, Help, INFO, and several
+   switches to and from real floppy and Gotek media. Record the exact
+   sequence, status and drive if error 224 recurs.
+2. Browse a folder, go up, mount a disk image, and open a freshly mounted
+   collection. Verify selection order and the left-port mouse.
+3. Install a native font from each source and verify warm persistence.
+   Use Default on disposable HOME, check the bytes, then cold boot.
+   Exercise selecting FOG.FNT itself and a full HOME disk.
+4. Exercise each Help topic, all ten rows, editor Save and Discard,
+   all returns, and configuration save/reload with the active font.
+5. Complete the collection font resolver and then add alias Install
+   and Default coverage. Revisit the native array ABI only with a
+   versioned, independently tested presentation change.
+
+Promotion requires hardware acceptance and explicit approval.

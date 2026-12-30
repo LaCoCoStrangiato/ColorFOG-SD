@@ -1,0 +1,33 @@
+{
+    "sourceCommit":  "685f1574fade9c19a16ee4e909646d59ab31e2dd",
+    "sourceBranch":  "candidate/polish",
+    "seedCommit":  "4641a1e",
+    "image":  "POLISH.DSK",
+    "sha256":  "fe349e67dcc9c887e20d180161ec9964cb7cf113dc8d23700c8f161ebb33d840",
+    "utilitiesSha256":  "d8de9d8cd4b2a59e7a3995d36dc0af591d9c59976cf96b9293afff4477381092",
+    "native":  {
+                   "helperBefore":  4457,
+                   "helperAfter":  4606,
+                   "helperReservation":  4608,
+                   "ejectBefore":  189,
+                   "ejectAfter":  189,
+                   "checksums":  {
+                                     "helper":  38456,
+                                     "adapter":  19187,
+                                     "host":  20065,
+                                     "sorter":  23556,
+                                     "legacy":  40389
+                                 }
+               },
+    "modules":  {
+                    "FOG.BAZ":  [
+                                    18137,
+                                    18209
+                                ],
+                    "FOGOPS.BAZ":  [
+                                       8342,
+                                       7973
+                                   ]
+                },
+    "promoted":  false
+}

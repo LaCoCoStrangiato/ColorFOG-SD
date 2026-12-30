@@ -1,0 +1,9 @@
+base payload (scratch tokenization) 17900
+  -24 221  drop VAL range tests
+  -24 249/260 reuse the 195 tail
+  -39 79   drop unused empty-directory assignments
+   -7 980  FNX arithmetic
+  -15 1162 drop F$(0) copy
+   -5 235-242 variable reuse (NV->W, OL$->T$)
+  -11 300/395/990 shared HDRAW routine (line 26)
+sum of items -125  combined -125

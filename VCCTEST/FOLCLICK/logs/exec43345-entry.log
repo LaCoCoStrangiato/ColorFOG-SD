@@ -1,0 +1,6 @@
+   Line  Cycles  PC     Instruction         CC     D    X    Y    U    S   DP
+      1       0 A951 LDA #$04            E...N... 0000 A951 B1DA 0000 7344 00
+      2       2 A953 MUL                 E....... 0400 A951 B1DA 0000 7344 00
+     34     151 A98A LDA <$8C            E....... 7E00 A951 B1DA FF05 7342 00
+    551    1454 A98A LDA <$8C            E...N... FE00 A951 B1DA FF05 7342 00
+   1068    2757 A98A LDA <$8C            E....... 7E00 A951 B1DA FF05 7342 00

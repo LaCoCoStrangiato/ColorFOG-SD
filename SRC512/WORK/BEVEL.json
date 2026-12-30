@@ -1,0 +1,8 @@
+{
+  "seed": "../VCCTEST/HILITE/HILITE.DSK",
+  "imageSha256": "926ad30cedfbf01ae424a5a654de3d0ef2ea25ad78023e2e71735291375053bc",
+  "utilities": {
+    "seed": "../VCCTEST/HILITE/CFUTILS.DSK",
+    "imageSha256": "d8de9d8cd4b2a59e7a3995d36dc0af591d9c59976cf96b9293afff4477381092"
+  }
+}

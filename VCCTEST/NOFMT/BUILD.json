@@ -1,0 +1,62 @@
+{
+  "candidate": "NOFMT",
+  "status": "Pending physical acceptance",
+  "baseline": {
+    "source": "aff4bf4dd8f6a0ad5455b1f7c285192908f5b80e",
+    "tag": "factory-261225.2-hw-accepted",
+    "physicalRecord": "9c5e70a",
+    "homeSha256": "ae333a2c0280ff1963945c690506ea7cb9f16d92ba10ecb0c1b211bbca1b3d71",
+    "separateSdfmt": "e60672dce21e17f624c44961cb0aa04e29abb946"
+  },
+  "artifacts": {
+    "home": {
+      "file": "NOFMT.DSK",
+      "sha256": "af5cbf48e895c368ac70ac5c7c4e22ae8447990deda7d5b63e3cf1b8c2bf9c03",
+      "repeatSha256": "af5cbf48e895c368ac70ac5c7c4e22ae8447990deda7d5b63e3cf1b8c2bf9c03",
+      "files": 22,
+      "freeGranules": 4,
+      "shipsWithoutFogCfg": true,
+      "changedPayloads": [
+        "DISKOPS.BAZ"
+      ]
+    },
+    "utilities": {
+      "file": "CFUTILS.DSK",
+      "sha256": "a584441da302088322162976ff5707827ac1b369540db891055dbc0fcd36a10f",
+      "byteIdenticalToFactory": true
+    },
+    "blank": {
+      "file": "BLANK.DSK",
+      "sha256": "f763549c1e6ab4ab433b3b0083c938b84b470fa75eacec093a5b438185528caa",
+      "bytes": 161280,
+      "tracks": 35,
+      "sectorsPerTrack": 18,
+      "bytesPerSector": 256,
+      "files": 0,
+      "freeGranules": 68
+    }
+  },
+  "module": {
+    "path": "SRC512/DISKOPS.BAZ",
+    "marker": "DISKOPS-261226.2",
+    "asciiSha256": "a88e93dd14e98b403cc7ae4bc36bc888c594021a81dd8ea202b56886b2cde61d",
+    "installedSha256": "22a70811280229ec1dcca36c2b2956cb42b71bb133d0a7a5dd77056164774551",
+    "baselineTokenizedBytes": 15864,
+    "tokenizedBytes": 15970,
+    "installedBytes": 15973,
+    "granules": 7,
+    "remainingAllocationBytes": 155,
+    "changedTokenizedLines": [
+      2,
+      408,
+      430
+    ]
+  },
+  "procedure": [
+    "Copy VCCTEST/FACTORY/FACTORY.DSK to VCCTEST/NOFMT/NOFMT.DSK",
+    "decb copy -0 -b -t -r SRC512/DISKOPS.BAZ VCCTEST/NOFMT/NOFMT.DSK,DISKOPS.BAZ",
+    "Copy VCCTEST/FACTORY/CFUTILS.DSK to VCCTEST/NOFMT/CFUTILS.DSK",
+    "decb dskini VCCTEST/NOFMT/BLANK.DSK",
+    "Check all three disks with SRC512/diskcheck.cjs and compare disk and payload SHA-256 hashes"
+  ]
+}

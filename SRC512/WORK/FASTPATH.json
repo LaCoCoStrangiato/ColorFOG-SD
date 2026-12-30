@@ -1,0 +1,8 @@
+{
+  "seed": "../VCCTEST/REFSD/REFSD.DSK",
+  "imageSha256": "9c12abe3dca91f9c68d0e3c0a3afeb195e189a6e5984f52fa97741312cc4adb7",
+  "utilities": {
+    "seed": "../VCCTEST/REFSD/CFUTILS.DSK",
+    "imageSha256": "d8de9d8cd4b2a59e7a3995d36dc0af591d9c59976cf96b9293afff4477381092"
+  }
+}
