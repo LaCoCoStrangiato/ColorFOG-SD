@@ -158,4 +158,3 @@ media, HOME mapping, cancellation and exit checks for that change.
 
 Release-media composition, the final two-font HOME inventory,
 licensing and clean-media verification remain roadmap work.
-[Roadmap](ROADMAP.md)

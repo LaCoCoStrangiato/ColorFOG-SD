@@ -122,8 +122,7 @@ checkpoint.
 - Robert saw the LIST button appear and then be overwritten with
   spaces when marking files. The LIST repair and outstanding .FOG INFO
   reconciliation remain open.
-[Quit and LIST investigation](../../docs/evidence/SDPAINT-quit-list-audit.md) ·
-[Roadmap](../../docs/ROADMAP.md)
+[Quit and LIST investigation](../../docs/evidence/SDPAINT-quit-list-audit.md)
 
 ## Physical checklist used
 

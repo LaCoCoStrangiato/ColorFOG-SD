@@ -131,7 +131,7 @@ Programs launched from Color FOG will not return to it unless specifically desig
 - **Editing Help.** Ctrl+F1 opens the Help editor (FHEDIT) for the current screen. `CFUTILS` must already be mounted in the other SDC drive (the one that is not HOME) before you press Ctrl+F1. With an SD HOME, Utl mounts it there for you. Help editing is not supported when running Color FOG from a physical floppy HOME disk. Press the right mouse button to return when you are not editing.
 - **Color FOG Unravelled** is the developer guide: [Markdown](docs/Color%20FOG%20Unravelled.md) and [PDF](docs/Color%20FOG%20Unravelled.pdf). It explains how the program works.
 - [**The Art of GUI**](docs/The%20Art%20of%20GUI.md) shows how to borrow Color FOG's GUI routines in your own program.
-- The engineering history ([CHECKPOINTS](docs/CHECKPOINTS.md)) and [ROADMAP](docs/ROADMAP.md) record what was built and tested, and what comes next.
+- The engineering history ([CHECKPOINTS](docs/CHECKPOINTS.md)) records what was built and tested.
 - [ACKNOWLEDGMENTS](ACKNOWLEDGMENTS.md) lists the people and projects behind Color FOG, with the third-party font notice.
 
 ## A little history
