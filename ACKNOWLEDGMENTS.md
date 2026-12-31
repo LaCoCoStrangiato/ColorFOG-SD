@@ -71,9 +71,7 @@ If you are the owner or creator of any font or other material in this distributi
 
 ## Third-party program: PAL.BIN
 
-`PAL.BIN` on the HOME disk is third-party material, credited above. It is **not** covered by Color FOG's MIT License and keeps its own rights and attributions.
-
-If you hold rights in this program and would like it credited differently or removed, please contact the project at <https://github.com/LaCoCoStrangiato/ColorFOG-SD>.
+`PAL.BIN` on the HOME disk is included with permission. It is **not** covered by Color FOG's MIT License and remains subject to its respective rights and attributions.
 
 ## Reference material
 
