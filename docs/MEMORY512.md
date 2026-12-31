@@ -49,7 +49,7 @@ tokenized BASIC bytes. The repeat state uses three seven-byte numeric
 variables once exercised. Robert measured 363 bytes with `?MEM` at a
 clean physical exit. The VCC samples of 424 bytes mounted and 396 bytes
 in native SD measure the running BASIC arena, a different quantity.
-[KEYRPT acceptance and measurements](../VCCTEST/KEYRPT/VERIFY.md)
+KEYRPT acceptance and measurements (retained privately)
 
 ### DOGLEAN hardware measurement (release freeze)
 
@@ -81,7 +81,7 @@ smallest sampled gap from array end to the reserved-string boundary was
 15,436 bytes at the completed display (an idle arena sample); peak
 parser stack and physical timing were not measured. Robert reported
 clean-exit `?MEM` as `492,457` and accepted the build.
-[INFADR record](../VCCTEST/INFADR/VERIFY.md)
+INFADR record (retained privately)
 
 ### Practical budget for final development
 

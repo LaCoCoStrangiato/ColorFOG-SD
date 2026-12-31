@@ -1,6 +1,6 @@
 # MEMTRIM — resident streamlining increment 2 (FOG-261220.3)
 
-**Status: hardware-accepted by Robert and independently reviewed by Codex (see [Physical acceptance](#physical-acceptance)). Unpromoted, unpushed.** Baseline: hardware-accepted CFSDX, commit `2230199` (FOG-261220.2). Only `SRC512/FOG.BAZ` changed ([memtrim.patch](memtrim.patch)); no native, FOGOPS, SETUP or Loader change.
+**Status: hardware-accepted by Robert and independently reviewed by Codex (see [Physical acceptance](#physical-acceptance)). Unpromoted, unpushed.** Baseline: hardware-accepted CFSDX, commit `2230199` (FOG-261220.2). Only `SRC512/FOG.BAZ` changed (memtrim.patch (retained privately)); no native, FOGOPS, SETUP or Loader change.
 
 ## Candidate
 
@@ -11,9 +11,9 @@
 | Build marker | `FOG-261220.3` (FOG.BAZ line 1) |
 | Resident FOG | **17,664** (CFSDX 17,778, **−114**); `FOG.BAZ` file 17,667 |
 | Other payloads | the other 25 files on the HOME disk are byte-identical to CFSDX (Loader, SETUP, FOGOPS, THEME, GROUP, INFO, HELP, `CFSDX.BIN`, SDCGUI, data); free space unchanged (6 granules) |
-| Build | `node SRC512/build.cjs --candidate MEMTRIM VCCTEST/POLISH <empty dir>`; [BUILD.json](BUILD.json) |
+| Build | `node SRC512/build.cjs --candidate MEMTRIM VCCTEST/POLISH <empty dir>`; BUILD.json (retained privately) |
 
-## Savings by proposal ([tools/measure-savings.cjs](tools/measure-savings.cjs), [tools/items.cjs](tools/items.cjs), [logs/savings.log](logs/savings.log))
+## Savings by proposal (tools/measure-savings.cjs (retained privately), tools/items.cjs (retained privately), logs/savings.log (retained privately))
 
 Each proposal was tokenized alone with `decb` against the CFSDX source, then all accepted ones together (scratch base 17,775, 3 below the built figure for the same source-tail reason as in MEMLEAN; the deltas are what matter). The accepted items touch separate statements, so the sum equals the combined measurement.
 
@@ -46,7 +46,7 @@ Each proposal was tokenized alone with `decb` against the CFSDX source, then all
 
 ## VCC (unthrottled, fixture-local ini; baseline CFSDX and MEMTRIM in parallel; about 30 minutes of emulator time across the runs, at the stopping point rather than the 15-20 minute target)
 
-[harness/scenario.ps1](harness/scenario.ps1) modes `O`, `T` and `F`. Each step prints the program state, selection, button labels, the menu-region hash and the whole-frame hash; the traces are diffed ([logs](logs): `bO`/`mO`, `bT`/`mT`, `bF`/`mF`, all `SUMMARY failures=0`).
+harness/scenario.ps1 (retained privately) modes `O`, `T` and `F`. Each step prints the program state, selection, button labels, the menu-region hash and the whole-frame hash; the traces are diffed (logs (retained privately): `bO`/`mO`, `bT`/`mT`, `bF`/`mF`, all `SUMMARY failures=0`).
 
 | Check | Result |
 | --- | --- |

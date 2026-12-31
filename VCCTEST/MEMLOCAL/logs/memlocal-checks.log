@@ -1,7 +1,0 @@
-.scratch/ml-new_setup.log:ymml setup-loaded seen=True size=17749 line=132 GL=66 GLmode=2
-.scratch/ml-new_setup.log:ymml CHECK SETUP.BAZ replaced FOG after the Setup button PASS
-.scratch/ml-new_setup.log:ymml CHECK GL low bits = 2 (SETUP mode) when SETUP starts PASS
-.scratch/ml-new_pads.log:ymml CHECK menu reached Rename row (S=6) PASS
-.scratch/ml-new_pads.log:ymml CHECK rename editor open (line 880-899) PASS
-.scratch/ml-new_pads.log:ymml CHECK editor cleared PASS
-.scratch/ml-new_pads.log:ymml CHECK one character typed PASS

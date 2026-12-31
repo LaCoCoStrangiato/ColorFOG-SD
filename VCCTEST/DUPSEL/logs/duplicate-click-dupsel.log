@@ -1,8 +1,0 @@
-ym c1: BX=6 BY=62 F=1 OF=0 FS=1 DR=0 FC=6 CX=21 CY=69 line=131 bevel=212 ptr=4 S=-1 T=[1 file selected]
-ym c2: BX=110 BY=62 F=2 OF=0 FS=2 DR=0 FC=6 CX=126 CY=69 line=133 bevel=212 ptr=5 S=-1 T=[2 files selected]
-ym c3: BX=214 BY=62 F=3 OF=0 FS=3 DR=0 FC=6 CX=226 CY=69 line=133 bevel=212 ptr=5 S=-1 T=[3 files selected]
-ym c5: BX=110 BY=78 F=5 OF=0 FS=4 DR=0 FC=6 CX=126 CY=81 line=132 bevel=212 ptr=5 S=-1 T=[4 files selected]
-ym dup3: BX=110 BY=78 F=5 OF=0 FS=4 DR=0 FC=6 CX=226 CY=69 line=133 bevel=212 ptr=5 S=-1 T=[4 files selected]
-ym idle: BX=110 BY=78 F=5 OF=0 FS=4 DR=0 FC=6 CX=226 CY=69 line=132 bevel=212 ptr=5 S=-1 T=[4 files selected]
-ym after-enter: BX=110 BY=78 F=5 OF=0 FS=4 DR=0 FC=6 CX=226 CY=69 line=530 bevel=0 ptr=2 S=1 T=[4 files selected]
-SUMMARY failures=0

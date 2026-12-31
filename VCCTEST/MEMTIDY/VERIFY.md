@@ -16,26 +16,26 @@ Group A of the resident memory-recovery investigation, and nothing else. It chan
 
 - Resident FOG **17,834 bytes (−158 against DUPSEL 17,992)**. Companion Utilities disk and every other payload are byte-identical (`CFUTILS.DSK` SHA-256 starts `d8de9d8c`).
 - `MEMTIDY.DSK` SHA-256 `7d26d79c846354a7f55cd2536c88a3da56eff4136314261ab0cb087366f14fc7`. Two builds were identical.
-- Build: `node SRC512/build.cjs --candidate MEMTIDY VCCTEST/POLISH <empty output directory>`. The scratch output path inside `BUILD.json` is the only environment-specific text. Change: [memtidy.patch](memtidy.patch).
+- Build: `node SRC512/build.cjs --candidate MEMTIDY VCCTEST/POLISH <empty output directory>`. The scratch output path inside `BUILD.json` is the only environment-specific text. Change: memtidy.patch (retained privately).
 
 ## Equivalence proof
 
-[tools/tokendiff.cjs](tools/tokendiff.cjs) tokenizes the previous and the new `FOG.BAZ` with `decb` and compares every line except the marker comment after rewriting `&H` constants as decimal, ignoring unquoted spaces and collapsing redundant colons. It also requires every quoted string to be byte-identical and the `ERLIN::` marker on line 1008 to survive.
+tools/tokendiff.cjs (retained privately) tokenizes the previous and the new `FOG.BAZ` with `decb` and compares every line except the marker comment after rewriting `&H` constants as decimal, ignoring unquoted spaces and collapsing redundant colons. It also requires every quoted string to be byte-identical and the `ERLIN::` marker on line 1008 to survive.
 
 ```
 node VCCTEST/MEMTIDY/tools/tokendiff.cjs <previous FOG.BAZ> SRC512/FOG.BAZ
 lines compared 313 old bytes 17992 new bytes 17834 saved 158 PASS
 ```
 
-Log: [logs/tokendiff.log](logs/tokendiff.log). The tool was checked with a deliberate break (a changed operand and a changed quoted string); it reported three failures and a non-zero exit. The comparison proves the program is token-for-token the same program, so the VCC checks below are a sanity net, not the primary evidence.
+Log: logs/tokendiff.log (retained privately). The tool was checked with a deliberate break (a changed operand and a changed quoted string); it reported three failures and a non-zero exit. The comparison proves the program is token-for-token the same program, so the VCC checks below are a sanity net, not the primary evidence.
 
 ## VCC checks (unthrottled, one build, no extended batch)
 
 | Check | Result |
 | --- | --- |
-| `y10` HCLS operands `$E6E2/$E6E7` (decimal addresses 59106/59111 inside the POKEs) after drive listing, marking, marked-list popup, popup close, HELP module round trip, menu Clear and drive change | 9 of 9 PASS ([hcls-y10.log](logs/hcls-y10.log)). The first run hit the 285 s harness limit at the HELP step; it was repeated with a 560 s limit. |
-| `yd2` duplicate Ctrl+click then Enter (DUPSEL behavior) | `F=5 BX=110 BY=78 FS=4` after the duplicate click, menu opens on Enter with `FS=4` kept, 0 failures ([duplicate-click.log](logs/duplicate-click.log)). |
-| Clean-exit `?MEM` (cold launch, Exit, Y, `?MEM`; build marker `FOG-261215.1` on screen) | **704 bytes** ([memory-vcc.log](logs/memory-vcc.log)). DUPSEL's VCC value is 546 (YELMARK 550 less its 4 added bytes), so +158 matches the program saving exactly. `MeasureExit.ps1` still asserts the old YELMARK marker, so it reported its own assertion failure after capturing the screen; the harness was left unchanged. |
+| `y10` HCLS operands `$E6E2/$E6E7` (decimal addresses 59106/59111 inside the POKEs) after drive listing, marking, marked-list popup, popup close, HELP module round trip, menu Clear and drive change | 9 of 9 PASS (hcls-y10.log (retained privately)). The first run hit the 285 s harness limit at the HELP step; it was repeated with a 560 s limit. |
+| `yd2` duplicate Ctrl+click then Enter (DUPSEL behavior) | `F=5 BX=110 BY=78 FS=4` after the duplicate click, menu opens on Enter with `FS=4` kept, 0 failures (duplicate-click.log (retained privately)). |
+| Clean-exit `?MEM` (cold launch, Exit, Y, `?MEM`; build marker `FOG-261215.1` on screen) | **704 bytes** (memory-vcc.log (retained privately)). DUPSEL's VCC value is 546 (YELMARK 550 less its 4 added bytes), so +158 matches the program saving exactly. `MeasureExit.ps1` still asserts the old YELMARK marker, so it reported its own assertion failure after capturing the screen; the harness was left unchanged. |
 
 Not run: Group B items, timing, any hardware measurement. The expected hardware `?MEM` after a comparable DUPSEL session is the accepted 490 plus 158, about 648; that is a prediction, not a measurement.
 

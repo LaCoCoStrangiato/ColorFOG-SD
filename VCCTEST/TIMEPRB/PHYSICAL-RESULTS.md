@@ -1,6 +1,6 @@
 # TIMEPRB physical results and warm-return reassessment
 
-Follow-up: [TIMEPRB2 analysis](../TIMEPRB2/ANALYSIS.md) revises ranks 1 and 3 (alternatives, not cumulative) and the byte costs.
+Follow-up: TIMEPRB2 analysis (retained privately) revises ranks 1 and 3 (alternatives, not cumulative) and the byte costs.
 
 Investigation only. Nothing here is implemented. TIMEPRB remains a diagnostic build, not a promotion candidate.
 Checkpoint labels A-K are defined in [VERIFY.md](VERIFY.md). One tick is 1/60 s.

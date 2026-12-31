@@ -32,9 +32,9 @@ Codex's independent review is complete with no source blockers.
 
 ## Result
 
-Resident FOG **17,715 bytes (−119 against MEMTIDY 17,834)**; the estimate was about 120. `MEMLOCAL.DSK` SHA-256 `1df108ab8a914810a0b5be21732ae8d116abcac33429d274e7949a834c120ddc`; two builds were identical. `CFUTILS.DSK` is byte-identical to the previous one (SHA starts `d8de9d8c`). Build: `node SRC512/build.cjs --candidate MEMLOCAL VCCTEST/POLISH <empty output directory>`. Change: [memlocal.patch](memlocal.patch) (build marker line 2 is now `FOG-261215.2`).
+Resident FOG **17,715 bytes (−119 against MEMTIDY 17,834)**; the estimate was about 120. `MEMLOCAL.DSK` SHA-256 `1df108ab8a914810a0b5be21732ae8d116abcac33429d274e7949a834c120ddc`; two builds were identical. `CFUTILS.DSK` is byte-identical to the previous one (SHA starts `d8de9d8c`). Build: `node SRC512/build.cjs --candidate MEMLOCAL VCCTEST/POLISH <empty output directory>`. Change: memlocal.patch (retained privately) (build marker line 2 is now `FOG-261215.2`).
 
-Tokenized savings, measured with the real `decb` tokenizer ([tools/measure-savings.cjs](tools/measure-savings.cjs), [logs/savings.log](logs/savings.log)):
+Tokenized savings, measured with the real `decb` tokenizer (tools/measure-savings.cjs (retained privately), logs/savings.log (retained privately)):
 
 | Item | Change | Alone | In sequence |
 | --- | --- | ---: | ---: |
@@ -65,16 +65,16 @@ The sum of the individual savings equals the combined saving (−119); the chang
 
 | Check | Result |
 | --- | --- |
-| **Frame comparison against MEMTIDY** (`scenario-memlocal.ps1`, `compare-frames.cjs`; [logs/frame-compare.log](logs/frame-compare.log)). Same sequence run on both builds, raw frame compared after every step. | 36 frames: 35 pixel-identical. The one difference is 6 pixels on one scanline at the rename editor's blinking cursor (blink phase), not padding. |
+| **Frame comparison against MEMTIDY** (`scenario-memlocal.ps1`, `compare-frames.cjs`; logs/frame-compare.log (retained privately)). Same sequence run on both builds, raw frame compared after every step. | 36 frames: 35 pixel-identical. The one difference is 6 pixels on one scanline at the rename editor's blinking cursor (blink phase), not padding. |
 | Drive buttons: keys 0, 1, 2, 4 and HOME, mouse clicks on buttons 1, 4, 0 | 9 of 9 frames identical (B1) |
 | Short and long names across 12 file positions (`A.`, `AB.`, `ABC.D`, `Z.Y`, `LONGNAME.TXT`), the file menu, name-entry editor with cleared, one-character and full names | Identical, apart from the cursor above (B2 at lines 126 and 882, B3 through the menu popups) |
 | Blank disk, drive with no disk (I/O error display, line 1016) and back | Identical (B2 at lines 79 and 1016) |
-| `y10`: HCLS operands, marked-list popup, HELP round trip, Clear, drive change | 9 of 9 PASS ([logs/y10.log](logs/y10.log)) |
-| `y1`: marking, outside regions, bevel and pointer, Clear restores colours | 15 of 15 PASS ([logs/y1.log](logs/y1.log)) |
-| `y2`: highlighting follows the visible ordinals across pages, 26 marked on page 2 stays off page 1 (B6, slot zero) | 4 page assertions PASS ([logs/y2.log](logs/y2.log)). The run then exits 1 with no End-key result; this is the harness artifact already recorded for YELMARK. |
-| `none-active`: Assign-floppy dialog and answer (line 230, `GOSUB10` caller of B3) | PASS ([logs/none-active.log](logs/none-active.log)) |
-| SETUP transition (B4): Setup button loads `SETUP.BAZ`, `GL` low bits = 2 when it starts | PASS on MEMLOCAL; MEMTIDY behaves the same ([logs/memlocal-checks.log](logs/memlocal-checks.log)) |
-| Clean-exit `?MEM`, cold launch, build marker `FOG-261215.2` on screen | **823 bytes** ([logs/memory-vcc.log](logs/memory-vcc.log)), against MEMTIDY's 704: **+119**, equal to the program saving (no new variable). `MeasureExit.ps1` still asserts the old YELMARK marker and reports its own assertion failure after capturing the screen; the harness is unchanged. |
+| `y10`: HCLS operands, marked-list popup, HELP round trip, Clear, drive change | 9 of 9 PASS (logs/y10.log (retained privately)) |
+| `y1`: marking, outside regions, bevel and pointer, Clear restores colours | 15 of 15 PASS (logs/y1.log (retained privately)) |
+| `y2`: highlighting follows the visible ordinals across pages, 26 marked on page 2 stays off page 1 (B6, slot zero) | 4 page assertions PASS (logs/y2.log (retained privately)). The run then exits 1 with no End-key result; this is the harness artifact already recorded for YELMARK. |
+| `none-active`: Assign-floppy dialog and answer (line 230, `GOSUB10` caller of B3) | PASS (logs/none-active.log (retained privately)) |
+| SETUP transition (B4): Setup button loads `SETUP.BAZ`, `GL` low bits = 2 when it starts | PASS on MEMLOCAL; MEMTIDY behaves the same (logs/memlocal-checks.log (retained privately)) |
+| Clean-exit `?MEM`, cold launch, build marker `FOG-261215.2` on screen | **823 bytes** (logs/memory-vcc.log (retained privately)), against MEMTIDY's 704: **+119**, equal to the program saving (no new variable). `MeasureExit.ps1` still asserts the old YELMARK marker and reports its own assertion failure after capturing the screen; the harness is unchanged. |
 
 Not run: timing, an Info-module (`INFO.BAZ`) round trip, an actual file-operation error popup (line 1021), the exit-confirmation dialog on its own, unrelated regression suites, and any hardware test. Those paths share the changed routines but were not exercised separately. The expected hardware `?MEM` after the same early reading as MEMTIDY's accepted 704 is about 823; that is a prediction, not a measurement.
 

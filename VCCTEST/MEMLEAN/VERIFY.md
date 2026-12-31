@@ -1,6 +1,6 @@
 # MEMLEAN — Streamlining increment 1 (FOG-261220.1)
 
-**Status: hardware-accepted by Robert and independently reviewed by Codex (see [Physical acceptance](#physical-acceptance)). Unpromoted, unpushed.** Baseline: hardware-accepted UTLHOME (`2187021`), preserved unchanged. Only `SRC512/FOG.BAZ` changed ([memlean.patch](memlean.patch)). VCC verification was completed in two sessions (the first, then the remaining pass approved by Robert); no source changes were made after the build.
+**Status: hardware-accepted by Robert and independently reviewed by Codex (see [Physical acceptance](#physical-acceptance)). Unpromoted, unpushed.** Baseline: hardware-accepted UTLHOME (`2187021`), preserved unchanged. Only `SRC512/FOG.BAZ` changed (memlean.patch (retained privately)). VCC verification was completed in two sessions (the first, then the remaining pass approved by Robert); no source changes were made after the build.
 
 ## Candidate
 
@@ -10,9 +10,9 @@
 | `VCCTEST/MEMLEAN/CFUTILS.DSK` | byte-identical to UTLHOME (`d8de9d8c…`) |
 | Resident FOG | **17,778** (17,903 − 125); `FOG.BAZ` file 17,781 |
 | Other payloads | Loader, SETUP, THEME, GROUP, FOGOPS, HELP, INFO, SDCX, SDCGUI, CFG, DAT, HLP byte-identical to UTLHOME (compared with `decb`) |
-| Build | `node SRC512/build.cjs --candidate MEMLEAN VCCTEST/POLISH <empty dir>`; [BUILD.json](BUILD.json) |
+| Build | `node SRC512/build.cjs --candidate MEMLEAN VCCTEST/POLISH <empty dir>`; BUILD.json (retained privately) |
 
-## Savings by item (measured with `decb`, [tools/measure-savings.cjs](tools/measure-savings.cjs), [logs/savings.log](logs/savings.log))
+## Savings by item (measured with `decb`, tools/measure-savings.cjs (retained privately), logs/savings.log (retained privately))
 
 | Item | Lines | Alone | Notes |
 | --- | --- | ---: | --- |
@@ -41,7 +41,7 @@
 
 ## VCC (unthrottled, fixture-local ini, one session of four scenario runs)
 
-The same scenarios ran on UTLHOME and MEMLEAN; each step prints selection state, button labels, the pointer position and a hash of the whole frame ([harness/scenario.ps1](harness/scenario.ps1), traces in [logs](logs)). First session about 27 minutes of emulator time (the two `M` runs were started in parallel and stopped by my own 700 s limit after the assignment steps; their completed steps are listed here).
+The same scenarios ran on UTLHOME and MEMLEAN; each step prints selection state, button labels, the pointer position and a hash of the whole frame (harness/scenario.ps1 (retained privately), traces in logs (retained privately)). First session about 27 minutes of emulator time (the two `M` runs were started in parallel and stopped by my own 700 s limit after the assignment steps; their completed steps are listed here).
 
 | Check | Result |
 | --- | --- |
@@ -52,9 +52,9 @@ The same scenarios ran on UTLHOME and MEMLEAN; each step prints selection state,
 | Assignment dialog: Ctrl+click button 4, choose drive 2 (swap: labels `2`/`3` exchanged, `T$` path), choose drive 0 (no swap), None on button 2 | identical; swap and assignment assertions PASS |
 | Comparable memory (`BL` workload, clean exit, `?MEM`-equivalent `FRETOP−ARYEND`) | UTLHOME 626, MEMLEAN **751 (+125)** = the program saving |
 
-## Remaining pass (approved; modes `R` and `D`; [scenario.ps1](harness/scenario.ps1), [run_rest.sh](harness/run_rest.sh), [run_dlg.sh](harness/run_dlg.sh))
+## Remaining pass (approved; modes `R` and `D`; scenario.ps1 (retained privately), run_rest.sh (retained privately), run_dlg.sh (retained privately))
 
-Run on UTLHOME and MEMLEAN in parallel with a 1,500 s harness limit (the first session's limit was my own 700 s). One assignment-dialog use (drive 2 for button 4) precedes the steps so that the dialog variables exist. State and frame traces are diffed: [R baseline](logs/R-baseline-UTLHOME.trace) against [R MEMLEAN](logs/R-MEMLEAN.trace) differ only in the sampled SETUP load line (`line=130` against `132`), a timing sample of the unchanged SETUP module.
+Run on UTLHOME and MEMLEAN in parallel with a 1,500 s harness limit (the first session's limit was my own 700 s). One assignment-dialog use (drive 2 for button 4) precedes the steps so that the dialog variables exist. State and frame traces are diffed: R baseline (retained privately) against R MEMLEAN (retained privately) differ only in the sampled SETUP load line (`line=130` against `132`), a timing sample of the unchanged SETUP module.
 
 | Check | Result |
 | --- | --- |

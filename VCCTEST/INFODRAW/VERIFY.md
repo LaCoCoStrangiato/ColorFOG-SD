@@ -5,7 +5,7 @@ Physical acceptance pending. Baseline is NOFMT `bc296e3`, tagged
 `DISKOPS.BAZ` on HOME. The resident FOG, native binaries, HELP code and
 help records, configuration format, CFUTILS and NOFMT media are unchanged.
 The candidate HOME disk has no `FOG.CFG`, so first launch still enters Setup.
-See [the build record](BUILD.json) for both image hashes and the separate
+See the build record (retained privately) for both image hashes and the separate
 author input hash.
 
 ## Scope and provenance
@@ -130,7 +130,7 @@ ______. Record the two readings as separate runtime states.
 
 ## Integration
 
-The scoped patch is [infodraw.patch](infodraw.patch). After physical
+The scoped patch is infodraw.patch (retained privately). After physical
 acceptance, integrate the two sources and pin the matching payloads in the
 canonical builder. Do not import the author disk's CFG, any VCC fixture or
 any HELP editorial change. This candidate does not change the canonical

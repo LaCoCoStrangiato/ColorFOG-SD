@@ -1,6 +1,0 @@
-reference DIR entries: 35
-START HD=1 source=sd button=0 part=list live=35
-step=to-source PASS HD=1 DR=0 DN=0 Def=0 Lit=0 Files=?01.TXT|?02.TXT|D03.TXT
-lf listing initial page OF=0 FC=50 (DIR count 35) names=?01.TXT,?02.TXT,D03.TXT,D04.TXT,?05.TXT,D06.TXT,D07.TXT,D08.TXT,?09.TXT,?10.TXT,?11.TXT,?12.TXT,?13.TXT,?14.TXT,?15.TXT,?16.TXT,D17.TXT,D18.TXT,D19.TXT,?20.TXT,D21.TXT,D22.TXT,D23.TXT,D24.TXT
-lf CHECK initial page at OF=0 matches Disk BASIC DIR order and count FAIL
-ASSERT-FAIL initial page at OF=0 matches Disk BASIC DIR order and count

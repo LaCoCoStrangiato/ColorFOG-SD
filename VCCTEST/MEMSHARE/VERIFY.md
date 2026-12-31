@@ -40,14 +40,14 @@ Unpromoted, unpushed. Physically accepted and independently reviewed (see Accept
 
 ## Result
 
-Resident FOG **17,653 bytes (−62 against MEMLOCAL 17,715)**. The authorization expected −66 (17,649); the 4-byte difference is deliberate, see C1. `MEMSHARE.DSK` SHA-256 `46da2741d88b59707b282f5fcbae6a9c254331d7ff3acdc674bd18107af89ae7`; two builds were identical. `CFUTILS.DSK` is byte-identical to the previous one (SHA starts `d8de9d8c`). Build: `node SRC512/build.cjs --candidate MEMSHARE VCCTEST/POLISH <empty output directory>`. Change: [memshare.patch](memshare.patch) (build marker line 2 is now `FOG-261215.3`).
+Resident FOG **17,653 bytes (−62 against MEMLOCAL 17,715)**. The authorization expected −66 (17,649); the 4-byte difference is deliberate, see C1. `MEMSHARE.DSK` SHA-256 `46da2741d88b59707b282f5fcbae6a9c254331d7ff3acdc674bd18107af89ae7`; two builds were identical. `CFUTILS.DSK` is byte-identical to the previous one (SHA starts `d8de9d8c`). Build: `node SRC512/build.cjs --candidate MEMSHARE VCCTEST/POLISH <empty output directory>`. Change: memshare.patch (retained privately) (build marker line 2 is now `FOG-261215.3`).
 
 | Item | Change | Alone | Combined |
 | --- | --- | ---: | ---: |
 | C1 | Vertical menu, lines 505–521: shared move, wrap and skip | −48 | |
 | C4 | Wait loop at 815 and 1022 shared | −14 | −62 |
 
-Measured with the real `decb` tokenizer ([tools/measure-savings.cjs](tools/measure-savings.cjs), [logs/savings.log](logs/savings.log)); the two savings are independent.
+Measured with the real `decb` tokenizer (tools/measure-savings.cjs (retained privately), logs/savings.log (retained privately)); the two savings are independent.
 
 ## C1 — vertical menu (lines 505–521)
 
@@ -89,13 +89,13 @@ Measured with the real `decb` tokenizer ([tools/measure-savings.cjs](tools/measu
 
 | Check | Result |
 | --- | --- |
-| **Vertical menu, keyboard** ([scenario-memshare.ps1](harness/scenario-memshare.ps1) part `menu`): three file types (an executable `.BAS`, a `.PM3`, a `.TXT`), entry row, 12 Down presses, 12 Up presses, 3 more Down, closed with F2. Selected row logged after every key. | Row trajectories identical on both builds: entry rows 1, 3, 3 (a disabled Execute is skipped on entry); down 3,4,6,7,9,1,3,… and up 9,7,6,4,3,1,9,… (blank rows 2, 5, 8 and disabled rows skipped; wraps both ways). |
+| **Vertical menu, keyboard** (scenario-memshare.ps1 (retained privately) part `menu`): three file types (an executable `.BAS`, a `.PM3`, a `.TXT`), entry row, 12 Down presses, 12 Up presses, 3 more Down, closed with F2. Selected row logged after every key. | Row trajectories identical on both builds: entry rows 1, 3, 3 (a disabled Execute is skipped on entry); down 3,4,6,7,9,1,3,… and up 9,7,6,4,3,1,9,… (blank rows 2, 5, 8 and disabled rows skipped; wraps both ways). |
 | **Vertical menu, pointer** (joystick/mouse, ten moves down and up in 15-pixel bands) | Identical trajectory on both builds: 9,3,4,4,4,3,9,7,6,4. |
-| Frames of all menu steps | **96 frames compared, 96 pixel-identical** ([logs/frame-compare-menu.log](logs/frame-compare-menu.log)). |
-| **File-operation error popup** (controlled: a `.PM3` file containing text, View from the menu, so `LOADM` fails at line 672 and the handler runs line 1021; part `error`) | On both builds the popup appears, the wait sits at line 1022 with no input, a key dismisses it and the listing returns; second run dismissed by a mouse click, also returns. All checks PASS; 5 frames identical ([logs/frame-compare-error-marked.log](logs/frame-compare-error-marked.log)). |
+| Frames of all menu steps | **96 frames compared, 96 pixel-identical** (logs/frame-compare-menu.log (retained privately)). |
+| **File-operation error popup** (controlled: a `.PM3` file containing text, View from the menu, so `LOADM` fails at line 672 and the handler runs line 1021; part `error`) | On both builds the popup appears, the wait sits at line 1022 with no input, a key dismisses it and the listing returns; second run dismissed by a mouse click, also returns. All checks PASS; 5 frames identical (logs/frame-compare-error-marked.log (retained privately)). |
 | **Marked-file list popup, line 815** (two marked files, part `marked`) | Popup opens on both builds, waits (line 815 before, shared line 1022 now), dismissed once by Enter and once by a mouse click, listing restored. All checks PASS; 5 frames identical. |
-| `y10` (HCLS operands, marked-list popup, HELP return, Clear, drive change) | 9 of 9 PASS ([logs/y10.log](logs/y10.log)) |
-| Clean-exit `?MEM`, cold launch, build marker `FOG-261215.3` on screen | **885 bytes** ([logs/memory-vcc.log](logs/memory-vcc.log)), against MEMLOCAL's 823: **+62**, equal to the program saving (no new variable). `MeasureExit.ps1` still asserts the old YELMARK marker and reports its own assertion failure after capturing the screen; the harness is unchanged. |
+| `y10` (HCLS operands, marked-list popup, HELP return, Clear, drive change) | 9 of 9 PASS (logs/y10.log (retained privately)) |
+| Clean-exit `?MEM`, cold launch, build marker `FOG-261215.3` on screen | **885 bytes** (logs/memory-vcc.log (retained privately)), against MEMLOCAL's 823: **+62**, equal to the program saving (no new variable). `MeasureExit.ps1` still asserts the old YELMARK marker and reports its own assertion failure after capturing the screen; the harness is unchanged. |
 
 Harness notes: the pointer cannot be located with `AimAt` while a menu or popup is waiting (the main loop that updates the pointer position is not running), so those steps use the raw calibration directly. The marked-popup check accepts line 815 or 1022 because the wait moved by design.
 
