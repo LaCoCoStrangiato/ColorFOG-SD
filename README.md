@@ -1,5 +1,9 @@
 # Color FOG SD
 
+**[⬇ Download Color FOG SD 1.0 (ColorFOG-SD-1.0.zip)](https://github.com/LaCoCoStrangiato/ColorFOG-SD/releases/download/v1.0/ColorFOG-SD-1.0.zip)**
+
+[All releases](https://github.com/LaCoCoStrangiato/ColorFOG-SD/releases)
+
 **Color File Operations GUI for the Tandy Color Computer 3**
 by Robert Emery / Strangiato Software
 
